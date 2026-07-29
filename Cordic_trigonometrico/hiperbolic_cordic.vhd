@@ -4,11 +4,14 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 use std.textio.all;
 
+library work;
+use work.project_config_pkg.all;
+
 
 entity hiperbolic_cordic is
 	Generic(
-		WIDTH: integer range 12 to 32 := 12;
-		ITERATIONS: integer range 7 TO 20 := 7);
+		WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
+		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS);
 	Port(
 	-- enter port declarations here
 		clk, reset, start: in std_logic;
@@ -32,14 +35,21 @@ ARCHITECTURE Structural OF hiperbolic_cordic IS
 
 	COMPONENT op_block_cordic IS
 	Generic(
-		WIDTH: integer range 12 to 32 := 12;
-		ITERATIONS: integer range 7 TO 20 := 7);
+		WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
+		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS);
 	Port(
 	-- enter port declarations here
 		clk, save, rst_op, s_res: in std_logic;
 		finished: out std_logic;
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0)
+	);
+	END COMPONENT;
+
+	COMPONENT cordic_memory IS
+	Port( 
+		iteracao : in STD_LOGIC_VECTOR (4 downto 0);
+        saida : out SIGNED (CFG.DATA_WIDTH-1 downto 0)
 	);
 	END COMPONENT;
 	
@@ -77,6 +87,8 @@ BEGIN
 		y_res => y_res,
 		z_res => z_res
 	);
+
+	
 	
 	finished <= s_res;
 
