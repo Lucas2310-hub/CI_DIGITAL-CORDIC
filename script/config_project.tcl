@@ -11,7 +11,7 @@ set ITERATIONS    20
 set PIPELINED      1
 set ROUND_MODE    "TRUNCATE"
 
-set S_FUNCTION     1
+set S_FUNCTION     0
 set LUT_FILE "./sigma_table.mem"
 
 # Valores derivados
