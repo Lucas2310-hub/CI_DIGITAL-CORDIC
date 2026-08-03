@@ -15,7 +15,7 @@ entity op_block_cordic is
 	-- enter port declarations here
 		clk, save, rst_op: in std_logic;
 		finished: out std_logic;
-		iteracao: out std_logic_vector(4 DOWNTO 0);
+		iteration: out std_logic_vector(4 DOWNTO 0);
 		sigma: in signed(WIDTH-1 DOWNTO 0);
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0)
@@ -70,7 +70,7 @@ BEGIN
 	
 	fst_it 		<= 	'1' when counter_out = (counter_out'RANGE => '0') else
 				'0';
-	iteracao	<= std_logic_vector(counter_out);
+	iteration	<= std_logic_vector(counter_out);
 
 	REGISTERS: PROCESS(clk, rst_op)
 	BEGIN

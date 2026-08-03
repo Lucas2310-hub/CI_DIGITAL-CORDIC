@@ -41,6 +41,8 @@ ARCHITECTURE Structural OF hiperbolic_cordic IS
 	-- enter port declarations here
 		clk, save, rst_op, s_res: in std_logic;
 		finished: out std_logic;
+		iteration: out std_logic_vector(4 DOWNTO 0);
+		sigma: in signed(WIDTH-1 DOWNTO 0);
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0)
 	);
@@ -48,12 +50,14 @@ ARCHITECTURE Structural OF hiperbolic_cordic IS
 
 	COMPONENT cordic_memory IS
 	Port( 
-		iteracao : in STD_LOGIC_VECTOR (4 downto 0);
-        saida : out SIGNED (CFG.DATA_WIDTH-1 downto 0)
+		iteration : in STD_LOGIC_VECTOR (4 downto 0);
+        sigma : out SIGNED (CFG.DATA_WIDTH-1 downto 0)
 	);
 	END COMPONENT;
 	
 	SIGNAL rst_op, s_res, save, finished_sig: STD_LOGIC;
+	SIGNAL iteration: STD_LOGIC_VECTOR (4 downto 0);
+	SIGNAL sigma: SIGNED (WIDTH-1 downto 0);
 	
 BEGIN
 
@@ -80,6 +84,8 @@ BEGIN
 		rst_op => rst_op,
 		s_res => s_res,
 		finished => finished_sig,
+		iteration => iteration,
+		sigma => sigma,
 		x => x,
 		y => y,
 		z => z,
@@ -88,6 +94,11 @@ BEGIN
 		z_res => z_res
 	);
 
+	MEMORY: cordic_memory
+	PORT MAP(
+		iteration => iteration,
+		sigma => sigma
+	);
 	
 	
 	finished <= s_res;

@@ -9,15 +9,7 @@ set FW 28
 set ITERATIONS 20
 set IT_WIDTH 5
 set IT_MSB [expr {$IT_WIDTH - 1}]
-set S_FUNCTION 1
-set FP_WIDTH [expr {$IW + $FW}]
 set FP_MSB [expr {$FP_WIDTH - 1}]
-
-
-# --------------------------------------------------------
-# Funcao trigonométrica
-# --------------------------------------------------------
-
 
 
 # --------------------------------------------------------
@@ -128,43 +120,48 @@ for {set x 1} {$x <= $ITERATIONS-1} {incr x} {
 # Cria arquivo VHDL
 # --------------------------------------------------------
 
-set fp [open "cordic_memory.vhd" w]
+set output_file [file join $OUTPUT_DIR "cordic_memory.vhd"]
+
+if {[file exists $output_file]} {
+    puts "Aviso: $output_file sera sobrescrito."
+}
+
+set fp [open $output_file w]
 
 puts $fp "library IEEE;"
 puts $fp "use IEEE.STD_LOGIC_1164.ALL;"
 puts $fp "use IEEE.NUMERIC_STD.ALL;"
 puts $fp ""
 puts $fp "entity cordic_memory is"
-puts $fp "    Port( iteracao : in STD_LOGIC_VECTOR ($IT_MSB downto 0);"
-puts $fp "          saida : out STD_LOGIC_VECTOR ($FP_MSB downto 0));"
+puts $fp "    Port( iteration : in STD_LOGIC_VECTOR ($IT_MSB downto 0);"
+puts $fp "          sigma : out SIGNED ($FP_MSB downto 0));"
 puts $fp "end cordic_memory;"
 puts $fp ""
 puts $fp "architecture Behavioral of cordic_memory is"
 puts $fp ""
 puts $fp "begin"
 puts $fp ""
-puts $fp "  process(iteracao)"
+puts $fp "  process(iteration)"
 puts $fp "  begin"
 
 set first_x [lindex $x_list 0]
 set last_index [expr {[llength $x_list] - 1}]
 set last_x [lindex $x_list $last_index]
 
-puts $fp "    if unsigned(iteracao) = \"[fix2bin $IT_WIDTH 0 0]\" then"
-puts $fp "      saida <= (others => '0');"
+puts $fp "    if iteration = \"[fix2bin $IT_WIDTH 0 0]\" then"
+puts $fp "      sigma <= (others => '0');"
 
 for {set i 1} {$i <= $last_index} {incr i} {
 
     set x [lindex $x_list $i]
     set sig [lindex $sig_list $i]
 
-    puts $fp "    elsif unsigned(iteracao) = \"[fix2bin $IT_WIDTH 0 $x]\" then"
-
-    puts $fp "      saida <= \"[fix2bin $IW $FW $sig]\";"
+    puts $fp "    elsif iteration = \"[fix2bin $IT_WIDTH 0 $x]\" then"
+    puts $fp "      sigma <= \"[fix2bin $IW $FW $sig]\";"
 }
 
 puts $fp "    else"
-puts $fp "      saida <= (others => '0');"
+puts $fp "      sigma <= (others => '0');"
 puts $fp "    end if;"
 puts $fp "  end process;"
 puts $fp ""
@@ -172,4 +169,4 @@ puts $fp "end behavioral;"
 
 close $fp
 
-puts "Arquivo cordic_memory.vhd gerado com sucesso."
+puts "Arquivo $output_file gerado com sucesso."

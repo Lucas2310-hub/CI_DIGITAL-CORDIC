@@ -5,7 +5,13 @@
 #   project_config_pkg.vhd
 #----------------------------------------------------------
 
-set fp [open "$OUTPUT_DIR/project_config_pkg.vhd" "w"]
+set output_file [file join $OUTPUT_DIR "project_config_pkg.vhd"]
+
+if {[file exists $output_file]} {
+    puts "Aviso: $output_file sera sobrescrito."
+}
+
+set fp [open $output_file "w"]
 
 puts $fp "library ieee;"
 puts $fp "use ieee.std_logic_1164.all;"

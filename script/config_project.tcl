@@ -17,9 +17,15 @@ set LUT_FILE "./sigma_table.mem"
 # Valores derivados
 set FW [expr {$FP_WIDTH - $IW}]
 
+# Diretório do script
+set SCRIPT_DIR [file dirname [file normalize [info script]]]
+
 # Diretório de saída
-set OUTPUT_DIR "./generated"
+set OUTPUT_DIR [file join $SCRIPT_DIR "generated"]
+
+# Garante que o diretório exista
+file mkdir $OUTPUT_DIR
 
 # Geração dos arquivos
-source update_package.tcl
-source generate_memory.tcl
+source [file join $SCRIPT_DIR "update_package.tcl"]
+source [file join $SCRIPT_DIR "generate_cordic_memory.tcl"]
