@@ -5,6 +5,7 @@ use ieee.numeric_std.all;
 use std.textio.all;
 
 library work;
+use work.cordic_pkg.all;
 use work.project_config_pkg.all;
 
 
@@ -39,7 +40,7 @@ ARCHITECTURE Structural OF hiperbolic_cordic IS
 		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS);
 	Port(
 	-- enter port declarations here
-		clk, save, rst_op, s_res: in std_logic;
+		clk, save, rst_op: in std_logic;
 		finished: out std_logic;
 		iteration: out std_logic_vector(4 DOWNTO 0);
 		sigma: in signed(WIDTH-1 DOWNTO 0);
@@ -82,7 +83,6 @@ BEGIN
 		clk => clk,
 		save => save,
 		rst_op => rst_op,
-		s_res => s_res,
 		finished => finished_sig,
 		iteration => iteration,
 		sigma => sigma,

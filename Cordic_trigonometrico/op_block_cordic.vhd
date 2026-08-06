@@ -5,6 +5,7 @@ use ieee.numeric_std.all;
 
 library work;
 use work.project_config_pkg.all;
+use work.cordic_pkg.all;
 
 
 entity op_block_cordic is

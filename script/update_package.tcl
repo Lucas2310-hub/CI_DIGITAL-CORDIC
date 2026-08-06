@@ -30,16 +30,9 @@ puts $fp ""
 
 puts $fp "    constant CFG : t_cordic_consts := ("
 puts $fp "        DATA_WIDTH => $FP_WIDTH,"
-puts $fp "        INT_WIDTH  => $IW,"
-puts $fp "        FRAC_WIDTH => $FW,"
-puts $fp "        ITERATIONS => $ITERATIONS,"
-puts -nonewline $fp "        PIPELINED  => "
-
-if {$PIPELINED} {
-    puts $fp "true"
-} else {
-    puts $fp "false"
-}
+puts $fp "        INT_BITS  => $IW,"
+puts $fp "        FRAC_BITS => $FW,"
+puts $fp "        ITERATIONS => $ITERATIONS"
 
 puts $fp "    );"
 puts $fp ""

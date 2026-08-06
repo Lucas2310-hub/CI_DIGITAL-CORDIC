@@ -13,10 +13,9 @@ package project_config_pkg is
 
     constant CFG : t_cordic_consts := (
         DATA_WIDTH => 32,
-        INT_WIDTH  => 4,
-        FRAC_WIDTH => 28,
-        ITERATIONS => 20,
-        PIPELINED  => true
+        INT_BITS  => 4,
+        FRAC_BITS => 28,
+        ITERATIONS => 20
     );
 
 end package;
