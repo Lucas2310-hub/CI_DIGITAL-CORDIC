@@ -7,8 +7,8 @@ class cordic_agent_config extends uvm_object;
    // Largura da palavra do DUT
    int unsigned width;
    // Modo do cordic
-   bit pipeline_mode;   
-
+   bit pipeline_mode;
+      
    // Interface virtual
    virtual hiperbolic_cordic_param_if vif;
 
