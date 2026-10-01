@@ -2,12 +2,12 @@ library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
-entity cordic_memory is
+entity cordic_memory_hiperbolic is
     Port( iteration : in STD_LOGIC_VECTOR (4 downto 0);
           sigma : out SIGNED (31 downto 0));
-end cordic_memory;
+end cordic_memory_hiperbolic;
 
-architecture Behavioral of cordic_memory is
+architecture Behavioral of cordic_memory_hiperbolic is
 
 begin
 

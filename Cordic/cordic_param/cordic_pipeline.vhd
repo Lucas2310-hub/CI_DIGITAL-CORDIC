@@ -5,7 +5,7 @@ use ieee.numeric_std.all;
 use std.textio.all;
 
 
-entity hiperbolic_cordic_pipeline is
+entity cordic_pipeline is
 	Generic(
 		WIDTH: integer range 12 to 32 := 12;
 		ITERATIONS: integer range 7 to 20:= 7);
@@ -15,10 +15,10 @@ entity hiperbolic_cordic_pipeline is
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0)
 	);
-end hiperbolic_cordic_pipeline;
+end cordic_pipeline;
 
 
-ARCHITECTURE Behavioral OF hiperbolic_cordic_pipeline IS
+ARCHITECTURE Behavioral OF cordic_pipeline IS
 	
 	--TYPE ALPHAS_t IS ARRAY(1 TO 20) OF SIGNED(31 DOWNTO 0);
 	TYPE SIGNALS_t IS ARRAY(1 TO ITERATIONS) OF SIGNED(WIDTH-1 DOWNTO 0);

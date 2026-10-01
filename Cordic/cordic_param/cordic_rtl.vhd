@@ -9,21 +9,22 @@ use work.cordic_pkg.all;
 use work.project_config_pkg.all;
 
 
-entity hiperbolic_cordic is
+entity cordic_rtl is
 	Generic(
 		WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
 		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS);
 	Port(
 	-- enter port declarations here
 		clk, reset, start: in std_logic;
+		mode: in std_logic; -- 0: hyperbolic, 1: trigonometric
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0);
 		finished : out std_logic
 	);
-end hiperbolic_cordic;
+end cordic_rtl;
 
 
-ARCHITECTURE Structural OF hiperbolic_cordic IS
+ARCHITECTURE Structural OF cordic_rtl IS
 	-- insert local declarations here
 
 	COMPONENT stm_cordic IS
@@ -52,11 +53,13 @@ ARCHITECTURE Structural OF hiperbolic_cordic IS
 	COMPONENT cordic_memory IS
 	Port( 
 		iteration : in STD_LOGIC_VECTOR (4 downto 0);
+		mode	: in STD_LOGIC; -- 0: hyperbolic, 1: trigonometric
         sigma : out SIGNED (CFG.DATA_WIDTH-1 downto 0)
 	);
 	END COMPONENT;
 	
 	SIGNAL rst_op, s_res, save, finished_sig: STD_LOGIC;
+	SIGNAL mode_sig: STD_LOGIC;
 	SIGNAL iteration: STD_LOGIC_VECTOR (4 downto 0);
 	SIGNAL sigma: SIGNED (WIDTH-1 downto 0);
 	
@@ -97,8 +100,23 @@ BEGIN
 	MEMORY: cordic_memory
 	PORT MAP(
 		iteration => iteration,
+		mode => mode,
 		sigma => sigma
 	);
+
+	process(clk, reset)
+	begin
+		if reset = '1' then
+			mode_sig <= '0';
+		elsif rising_edge(clk) then
+			if start = '1' and save = '0' then
+				mode_sig <= mode;
+			else
+				mode_sig <= mode_sig;
+			end if;
+		end if;
+
+	end process;
 	
 	
 	finished <= s_res;

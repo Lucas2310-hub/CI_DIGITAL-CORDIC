@@ -3,44 +3,50 @@ library ieee;
 use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
+library work;
+use work.cordic_pkg.all;
+use work.project_config_pkg.all;
 
-entity hiperbolic_cordic_param is
+entity cordic_param is
 	Generic(
-		WIDTH: integer range 12 to 32 := 32;
-		ITERATIONS: integer range 7 to 20:= 20;
+		WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
+		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS;
 		PIPELINE: boolean := FALSE);
 	Port(
 	-- enter port declarations here
 		clk, reset, start: in std_logic;
+		mode: in std_logic; -- 0: hyperbolic, 1: trigonometric
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0);
 		finished : out std_logic
 	);
-end hiperbolic_cordic_param;
+end cordic_param;
 
 
-ARCHITECTURE Structural OF hiperbolic_cordic_param IS
+ARCHITECTURE Structural OF cordic_param IS
 	-- insert local declarations here
 
-	COMPONENT hiperbolic_cordic IS
+	COMPONENT cordic_rtl IS
 	Generic(
-		WIDTH: integer range 12 to 32 := 12;
-		ITERATIONS: integer range 7 to 20:= 7);
+		WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
+		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS);
 	Port(
 		clk, reset, start: in std_logic;
+		mode: in std_logic; -- 0: hyperbolic, 1: trigonometric
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0);
 		finished : out std_logic
 	);
 	END COMPONENT;
 
-	COMPONENT hiperbolic_cordic_pipeline IS
+	COMPONENT cordic_pipeline IS
 	Generic(
-		WIDTH: integer range 12 to 32 := 12;
-		ITERATIONS: integer range 7 to 20:= 7);
+		WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
+		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS);
 	Port(
 	-- enter port declarations here
 		clk, reset: in std_logic;
+		mode: in std_logic; -- 0: hyperbolic, 1: trigonometric
 		x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0)
 	);
@@ -49,7 +55,7 @@ ARCHITECTURE Structural OF hiperbolic_cordic_param IS
 BEGIN
 
 	PIPELINE_TRUE: IF PIPELINE=TRUE GENERATE
-		PIPELINED : hiperbolic_cordic_pipeline
+		PIPELINED : cordic_pipeline
 		GENERIC MAP(
 			WIDTH => WIDTH,
 			ITERATIONS => ITERATIONS)
@@ -57,6 +63,7 @@ BEGIN
 		-- enter port connections here.
 			clk => clk,
 			reset => reset,
+			mode => mode,
 			x => x,
 			y => y,
 			z => z,
@@ -67,7 +74,7 @@ BEGIN
 	END GENERATE PIPELINE_TRUE;
 
 	PIPELINE_FALSE: IF PIPELINE=FALSE GENERATE
-		STM : hiperbolic_cordic
+		STM : cordic_rtl
 		GENERIC MAP(
 			WIDTH => WIDTH,
 			ITERATIONS => ITERATIONS)
@@ -76,6 +83,7 @@ BEGIN
 			clk => clk,
 			reset => reset,
 			start => start,
+			mode => mode,
 			x => x,
 			y => y,
 			z => z,
