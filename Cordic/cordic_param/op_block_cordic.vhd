@@ -15,6 +15,7 @@ entity op_block_cordic is
 	Port(
 	-- enter port declarations here
 		clk, save, rst_op: in std_logic;
+		mode: in std_logic;
 		finished: out std_logic;
 		iteration: out std_logic_vector(4 DOWNTO 0);
 		sigma: in signed(WIDTH-1 DOWNTO 0);
@@ -133,9 +134,9 @@ BEGIN
 				signed(z_reg)+sigma;
 				
 	-- Itermediate muxes
-	x_mux_int <= std_logic_vector(x_calc_int)	when to_integer(counter_out)=4 or to_integer(counter_out)=13 else x_reg;
-	y_mux_int <= std_logic_vector(y_calc_int)	when to_integer(counter_out)=4 or to_integer(counter_out)=13 else y_reg;
-	z_mux_int <= std_logic_vector(z_calc_int)	when to_integer(counter_out)=4 or to_integer(counter_out)=13 else z_reg;
+	x_mux_int <= std_logic_vector(x_calc_int)	when (to_integer(counter_out)=4 and mode='0') or (to_integer(counter_out)=13 and mode='0') else x_reg;
+	y_mux_int <= std_logic_vector(y_calc_int)	when (to_integer(counter_out)=4 and mode='0') or (to_integer(counter_out)=13 and mode='0') else y_reg;
+	z_mux_int <= std_logic_vector(z_calc_int)	when (to_integer(counter_out)=4 and mode='0') or (to_integer(counter_out)=13 and mode='0') else z_reg;
 	
 	-- Shifters
 	SHIFTER_X : PROCESS(x_mux_int, counter_out)

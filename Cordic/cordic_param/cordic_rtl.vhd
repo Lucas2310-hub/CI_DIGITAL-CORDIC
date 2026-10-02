@@ -42,6 +42,7 @@ ARCHITECTURE Structural OF cordic_rtl IS
 	Port(
 	-- enter port declarations here
 		clk, save, rst_op: in std_logic;
+		mode: in std_logic; -- 0: hyperbolic, 1: trigonometric
 		finished: out std_logic;
 		iteration: out std_logic_vector(4 DOWNTO 0);
 		sigma: in signed(WIDTH-1 DOWNTO 0);
@@ -86,6 +87,7 @@ BEGIN
 		clk => clk,
 		save => save,
 		rst_op => rst_op,
+		mode => mode_sig,
 		finished => finished_sig,
 		iteration => iteration,
 		sigma => sigma,
@@ -100,7 +102,7 @@ BEGIN
 	MEMORY: cordic_memory
 	PORT MAP(
 		iteration => iteration,
-		mode => mode,
+		mode => mode_sig,
 		sigma => sigma
 	);
 
