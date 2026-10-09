@@ -1,11 +1,24 @@
 `include "uvm_macros.svh"
 import uvm_pkg::*;
 
+`ifndef WIDTH
+    `define WIDTH 12
+`endif
+
+`ifndef ITERATIONS
+    `define ITERATIONS 8
+`endif
+
+`ifndef PIPELINE_MODE
+    `define PIPELINE_MODE 0
+`endif
+
+
 module hiperbolic_cordic_param_tb;
 
-    localparam WIDTH         = 12;
-    localparam PIPELINE_MODE = 0;
-    localparam ITERATIONS    = 8;
+    localparam WIDTH         = `WIDTH;
+    localparam PIPELINE_MODE = `PIPELINE_MODE;
+    localparam ITERATIONS    = `ITERATIONS;
 
     logic clk;
     logic rst;
@@ -58,6 +71,7 @@ module hiperbolic_cordic_param_tb;
     //---------------------------------------------
     initial begin
         hcp_if0.width         = WIDTH;
+        hcp_if0.iterations    = ITERATIONS;
         hcp_if0.pipeline_mode = PIPELINE_MODE;
     end
 

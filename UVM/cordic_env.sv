@@ -16,7 +16,8 @@ class cordic_env extends uvm_env;
         super.build_phase(phase);
 
         cfg = cordic_agent_config::type_id::create("cfg");
-        
+        cfg.load_plusargs();
+
         if (!uvm_config_db#(virtual hiperbolic_cordic_param_if)::get(
             this, "", "vif", cfg.vif
         )) begin

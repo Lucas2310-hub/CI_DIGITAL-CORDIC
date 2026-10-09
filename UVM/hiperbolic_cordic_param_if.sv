@@ -7,6 +7,7 @@ interface hiperbolic_cordic_param_if #(parameter int WIDTH = 12) (input logic cl
     int width;
     initial width = WIDTH;
     bit pipeline_mode;
+    int iterations;
 
     // Entradas
     logic start;
