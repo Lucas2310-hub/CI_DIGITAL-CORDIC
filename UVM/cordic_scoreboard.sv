@@ -1,5 +1,6 @@
 `include "uvm_macros.svh"
 import uvm_pkg::*;
+import cordic_reference_model::*;
 
 class cordic_scoreboard extends uvm_scoreboard;
     `uvm_component_utils(cordic_scoreboard)
@@ -29,6 +30,7 @@ class cordic_scoreboard extends uvm_scoreboard;
     real max_abs_error = 0.0;
 
     int  batch_counter = 0;
+    int unsigned numerical_samples = 0;
     localparam int BATCH_SIZE = 10;
 
     // Função para obter absoluto de número real
@@ -92,73 +94,59 @@ class cordic_scoreboard extends uvm_scoreboard;
 
     // Analysis port write method
     virtual function void process_transaction(cordic_item trans);
-        longint signed sum_ext;
-        int frac_bits = width - 4;
+        cordic_fixed_result_t reference;
+        cordic_real_result_t ideal;
+        longint signed x_in, y_in, z_in, z_dut;
+        longint signed error_lsb;
+        real scale, error_real, squared_error;
+        int tolerance = 1; // +/- 1 LSB
 
-        real scale = real'(1 << frac_bits);
-
-        int signed n_fixed;
-        real n_real;
-        real expected_real;
-        int signed expected_fixed;
-
-        int signed error_lsb;
-        real error_real;
-        real squared_error;
-
-        int tolerance = 1; // ±1 LSB
-        
         total_transactions++;
+        scale = 2.0 ** cfg.fw;
 
-        // Calculate expected result
-        sum_ext = trans.x + trans.y;
-        n_fixed = sum_ext >>> 1;
-        n_real  = n_fixed / scale;
+        // Trans.x/y/z podem ser vetores logic sem sinal: interpretar
+        // explicitamente como complemento de dois e aplicar WIDTH.
+        x_in  = cordic_wrap(longint'($signed(trans.x)), cfg.width);
+        y_in  = cordic_wrap(longint'($signed(trans.y)), cfg.width);
+        z_in  = cordic_wrap(longint'($signed(trans.z)), cfg.width);
+        z_dut = cordic_wrap(longint'($signed(trans.z_res)), cfg.width);
 
-        // Checagem domínio
-        if (n_real <= 0.0) begin
-            failed_transactions++;
-            `uvm_error("SCB", "ln(n) indefinido para n <= 0")
-            return;
-        end
-        // Modelo ideal        
-        expected_real   = $ln(n_real) / 2.0;
-        expected_fixed = $rtoi(expected_real * scale + 
-                       (expected_real >= 0 ? 0.5 : -0.5));
+        reference = cordic_reference(x_in, y_in, z_in,
+                                     cfg.width, cfg.fw, cfg.iterations);
+        error_lsb = z_dut - reference.z;
 
-        // Erro
-        error_lsb  = trans.z_res - expected_fixed;
-        error_real = error_lsb / scale;
-        
-        // Compare resultados com tolerância
-        if ((error_lsb <= tolerance) &&
-            (error_lsb >= -tolerance)) begin
-
+        // Apenas a referencia digital determina PASS/FAIL.
+        if ((error_lsb <= tolerance) && (error_lsb >= -tolerance)) begin
             passed_transactions++;
             `uvm_info("SCB",
                 $sformatf("PASSED: Exp=%0d Got=%0d Err=%0d LSB",
-                           expected_fixed,
-                           trans.z_res,
-                           error_lsb),UVM_LOW)
-        end
-        else begin
+                          reference.z, z_dut, error_lsb), UVM_LOW)
+        end else begin
             failed_transactions++;
             `uvm_error("SCB",
                 $sformatf("FAIL: Exp=%0d Got=%0d Err=%0d LSB",
-                           expected_fixed,
-                           trans.z_res,
-                           error_lsb))
+                          reference.z, z_dut, error_lsb))
         end
 
-        squared_error = error_real * error_real;
-
-        mse_accum_total += squared_error;
-        mse_accum_batch += squared_error;
-
-        batch_counter++;
-
-        if (real_abs(error_real) > max_abs_error)
-            max_abs_error = real_abs(error_real);
+        // Apenas a referencia analitica alimenta as estatisticas.
+        ideal = cordic_theoretical(real'(x_in)/scale,
+                                  real'(y_in)/scale,
+                                  real'(z_in)/scale,
+                                  cfg.iterations);
+        if (ideal.valid) begin
+            error_real = (real'(z_dut)/scale) - ideal.z;
+            squared_error = error_real * error_real;
+            mse_accum_total += squared_error;
+            mse_accum_batch += squared_error;
+            batch_counter++;
+            numerical_samples++;
+            if (real_abs(error_real) > max_abs_error)
+                max_abs_error = real_abs(error_real);
+        end else begin
+            `uvm_info("SCB",
+                "Entrada fora do dominio/regiao de convergencia: sem estatistica numerica",
+                UVM_LOW)
+        end
 
         // Print periodic status
         if (total_transactions % BATCH_SIZE == 0) begin
@@ -177,8 +165,8 @@ class cordic_scoreboard extends uvm_scoreboard;
         real final_mse;
         real final_rmse;
 
-        if (total_transactions > 0) begin
-            final_mse  = mse_accum_total / total_transactions;
+        if (numerical_samples > 0) begin
+            final_mse  = mse_accum_total / numerical_samples;
             final_rmse = $sqrt(final_mse);
         end
         else begin

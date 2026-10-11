@@ -28,6 +28,7 @@ class cordic_env extends uvm_env;
             `uvm_fatal("NOVIF", "Virtual interface não configurada no config_db");
 
         cfg.width = cfg.vif.width;
+        cfg.iterations = cfg.vif.iterations;
         cfg.pipeline_mode = cfg.vif.pipeline_mode;
         
         uvm_config_db#(cordic_agent_config)::set(this,"agent","agent_cfg",cfg);
