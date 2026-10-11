@@ -51,10 +51,27 @@ ARCHITECTURE Structural OF cordic_param IS
 		x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0)
 	);
 	END COMPONENT;
+
+	signal finished_sig: STD_LOGIC_VECTOR(ITERATIONS DOWNTO 0);
 	
 BEGIN
 
 	PIPELINE_TRUE: IF PIPELINE=TRUE GENERATE
+		
+		finished_sig(0) <= start;
+		finished <= finished_sig(ITERATIONS);
+
+		PIPELINE_VALID: PROCESS(clk, reset)
+		BEGIN
+			if reset='1' then
+				finished_sig(ITERATIONS DOWNTO 1) <= (OTHERS => '0');
+			elsif rising_edge(clk) then
+				for i in 1 to ITERATIONS loop
+					finished_sig(i) <= finished_sig(i-1);
+				end loop;
+			end if;
+		END PROCESS PIPELINE_VALID;
+	
 		PIPELINED : cordic_pipeline
 		GENERIC MAP(
 			WIDTH => WIDTH,

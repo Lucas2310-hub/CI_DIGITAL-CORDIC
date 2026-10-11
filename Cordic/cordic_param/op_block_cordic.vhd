@@ -134,9 +134,17 @@ BEGIN
 				signed(z_reg)+sigma;
 				
 	-- Itermediate muxes
-	x_mux_int <= std_logic_vector(x_calc_int)	when (to_integer(counter_out)=4 and mode='0') or (to_integer(counter_out)=13 and mode='0') else x_reg;
-	y_mux_int <= std_logic_vector(y_calc_int)	when (to_integer(counter_out)=4 and mode='0') or (to_integer(counter_out)=13 and mode='0') else y_reg;
-	z_mux_int <= std_logic_vector(z_calc_int)	when (to_integer(counter_out)=4 and mode='0') or (to_integer(counter_out)=13 and mode='0') else z_reg;
+    x_mux_int <= std_logic_vector(x_calc_int)
+                 when ((to_integer(counter_out) = 4 or to_integer(counter_out) = 13) and mode = '0')
+                 else x_reg;
+
+    y_mux_int <= std_logic_vector(y_calc_int)
+                 when ((to_integer(counter_out) = 4 or to_integer(counter_out) = 13) and mode = '0')
+                 else y_reg;
+
+    z_mux_int <= std_logic_vector(z_calc_int)
+                 when ((to_integer(counter_out) = 4 or to_integer(counter_out) = 13) and mode = '0')
+                 else z_reg;
 	
 	-- Shifters
 	SHIFTER_X : PROCESS(x_mux_int, counter_out)
@@ -172,16 +180,19 @@ BEGIN
 
 	
 	-- SUMs and SUBs
-	x_calc  <= 	signed(x_mux_int)+signed(y_shift) 	when y_mux_int(y_mux_int'HIGH)='1' else
-				signed(x_mux_int)-signed(y_shift);
+    x_calc <= signed(x_mux_int) + signed(y_shift)
+              when ((mode = '0' and y_mux_int(y_mux_int'HIGH) = '1') or
+                    (mode = '1' and y_mux_int(y_mux_int'HIGH) = '0'))
+              else
+              signed(x_mux_int) - signed(y_shift);
 	y_calc  <= 	signed(y_mux_int)+signed(x_shift) 	when y_mux_int(y_mux_int'HIGH)='1' else
 				signed(y_mux_int)-signed(x_shift);
 	z_calc  <= 	signed(z_mux_int)-sigma 	when y_mux_int(y_mux_int'HIGH)='1' else
 				signed(z_mux_int)+sigma;				
 	
 	-- Result
-	x_res <= std_logic_vector(x_calc);
-	y_res <= std_logic_vector(y_calc);
-	z_res <= std_logic_vector(z_calc);
+	x_res <= x_reg;
+	y_res <= y_reg;
+	z_res <= z_reg;
 
 END Behavioral;
