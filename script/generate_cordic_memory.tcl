@@ -3,10 +3,26 @@
 # --------------------------------------------------------
 # Configuracao
 # --------------------------------------------------------
+# Os parâmetros devem vir de config_project.tcl.
+foreach parameter {FP_WIDTH IW FW ITERATIONS OUTPUT_DIR ROUND_MODE} {
+    if {![info exists $parameter]} {
+        error "Parâmetro obrigatório não definido: $parameter"
+    }
+}
 
-set IW 4
-set FW 28
-set ITERATIONS 20
+if {$FP_WIDTH != ($IW + $FW)} {
+    error "Configuração inválida: FP_WIDTH deve ser IW + FW."
+}
+
+# Limites definidos pela arquitetura VHDL atual.
+if {$FP_WIDTH < 12 || $FP_WIDTH > 32} {
+    error "FP_WIDTH deve estar entre 12 e 32."
+}
+
+if {$ITERATIONS < 7 || $ITERATIONS > 20} {
+    error "ITERATIONS deve estar entre 7 e 20."
+}
+
 set IT_WIDTH 5
 set IT_MSB [expr {$IT_WIDTH - 1}]
 set FP_MSB [expr {$FP_WIDTH - 1}]
@@ -16,7 +32,7 @@ set FP_MSB [expr {$FP_WIDTH - 1}]
 # Funcao hiperbólica
 # --------------------------------------------------------
 
-proc atanh {x} {
+proc atanh {iteration} {
     set atgh {
     0.549306144334055
     0.255412811882995
@@ -59,114 +75,132 @@ proc atanh {x} {
     1.81898940354586e-012
     9.09494701772928e-013
     }
-    return [lindex $atgh $x]
+    return [lindex $atgh [expr {$iteration - 1}]]
 }
 
 # --------------------------------------------------------
 # Funcao sigma
 # --------------------------------------------------------
 
-proc sigma {x S_FUNCTION} {
-    if {$S_FUNCTION == 0} {
-        return [atanh $x]
-    } else {
-        return [expr {atan(pow(2,-$x))}]
-    }
+proc sigma_hyperbolic {iteration} {
+    return [atanh $iteration]
+}
+
+proc sigma_trigonometric {iteration} {
+    return [expr {atan(pow(2.0, -$iteration))}]
 }
 
 # --------------------------------------------------------
-# Conversao ponto fixo -> binario
-# Equivalente aproximado da funcao fix2bin do Octave
-#
-# Ajuste conforme sua implementacao original.
+# Conversões numéricas
 # --------------------------------------------------------
 
-proc fix2bin {IW FW value} {
+proc quantize_sigma {value} {
+    global FW
 
-    set FP_WIDTH [expr {$IW + $FW}]
+    # Truncamento coerente com a tabela do pipeline.
+    return [expr {int($value * pow(2.0, $FW))}]
+}
 
-    set scale [expr {pow(2,$FW)}]
-    set fixed [expr {round($value * $scale)}]
+proc signed_to_bin {width value} {
+    set min_value [expr {-(1 << ($width - 1))}]
+    set max_value [expr {(1 << ($width - 1)) - 1}]
 
-    # complemento de dois
-    if {$fixed < 0} {
-        set fixed [expr {(1 << $FP_WIDTH) + $fixed}]
-    }
-
-    set bin ""
-
-    for {set i [expr {$FP_WIDTH-1}]} {$i >= 0} {incr i -1} {
-        append bin [expr {($fixed >> $i) & 1}]
+    if {$value < $min_value || $value > $max_value} {
+        error "Valor $value fora do intervalo signed de $width bits."
     }
 
-    return $bin
+    if {$value < 0} {
+        set value [expr {(1 << $width) + $value}]
+    }
+
+    set bits ""
+
+    for {set bit [expr {$width - 1}]} {$bit >= 0} {incr bit -1} {
+        append bits [expr {($value >> $bit) & 1}]
+    }
+
+    return $bits
+}
+
+proc unsigned_to_bin {width value} {
+    set max_value [expr {(1 << $width) - 1}]
+
+    if {$value < 0 || $value > $max_value} {
+        error "Valor $value fora do intervalo unsigned de $width bits."
+    }
+
+    set bits ""
+
+    for {set bit [expr {$width - 1}]} {$bit >= 0} {incr bit -1} {
+        append bits [expr {($value >> $bit) & 1}]
+    }
+
+    return $bits
 }
 
 # --------------------------------------------------------
-# Gera vetor x e sigma(x)
+# Emite uma ROM VHDL.
 # --------------------------------------------------------
 
-set x_list {}
-set sig_list {}
+proc write_memory {output_file entity_name sigma_function} {
+    global FP_WIDTH ITERATIONS IT_WIDTH IT_MSB FP_MSB
 
-lappend x_list 0
-lappend sig_list 0
-for {set x 1} {$x <= $ITERATIONS-1} {incr x} {
-    lappend x_list $x
-    lappend sig_list [sigma $x $S_FUNCTION]
+    if {[file exists $output_file]} {
+        puts "Aviso: $output_file será sobrescrito."
+    }
+
+    set fp [open $output_file w]
+
+    puts $fp "library IEEE;"
+    puts $fp "use IEEE.STD_LOGIC_1164.ALL;"
+    puts $fp "use IEEE.NUMERIC_STD.ALL;"
+    puts $fp ""
+    puts $fp "entity $entity_name is"
+    puts $fp "    Port( iteration : in STD_LOGIC_VECTOR ($IT_MSB downto 0);"
+    puts $fp "          sigma : out SIGNED ($FP_MSB downto 0));"
+    puts $fp "end $entity_name;"
+    puts $fp ""
+    puts $fp "architecture Behavioral of $entity_name is"
+    puts $fp "begin"
+    puts $fp ""
+    puts $fp "  process(iteration)"
+    puts $fp "  begin"
+    puts $fp "    if iteration = \"[unsigned_to_bin $IT_WIDTH 0]\" then"
+    puts $fp "      sigma <= (others => '0');"
+
+    # Gera as iterações 1 até ITERATIONS, inclusive.
+    for {set iteration 1} {$iteration <= $ITERATIONS} {incr iteration} {
+        set sigma_real      [{*}$sigma_function $iteration]
+        set sigma_fixed     [quantize_sigma $sigma_real]
+        set sigma_bin       [signed_to_bin $FP_WIDTH $sigma_fixed]
+        set iteration_bin   [unsigned_to_bin $IT_WIDTH $iteration]
+
+        puts $fp "    elsif iteration = \"$iteration_bin\" then"
+        puts $fp "      sigma <= \"$sigma_bin\";"
+    }
+
+    puts $fp "    else"
+    puts $fp "      sigma <= (others => '0');"
+    puts $fp "    end if;"
+    puts $fp "  end process;"
+    puts $fp ""
+    puts $fp "end Behavioral;"
+
+    close $fp
+
+    puts "Arquivo $output_file gerado com sucesso."
 }
 
 # --------------------------------------------------------
-# Cria arquivo VHDL
+# Geração das memórias usadas por cordic_memory.vhd.
 # --------------------------------------------------------
 
-set output_file [file join $OUTPUT_DIR "cordic_memory.vhd"]
+write_memory \
+    [file join $OUTPUT_DIR "cordic_memory_hiperbolic.vhd"] \
+    "cordic_memory_hiperbolic" \
+    "sigma_hyperbolic"
 
-if {[file exists $output_file]} {
-    puts "Aviso: $output_file sera sobrescrito."
-}
-
-set fp [open $output_file w]
-
-puts $fp "library IEEE;"
-puts $fp "use IEEE.STD_LOGIC_1164.ALL;"
-puts $fp "use IEEE.NUMERIC_STD.ALL;"
-puts $fp ""
-puts $fp "entity cordic_memory is"
-puts $fp "    Port( iteration : in STD_LOGIC_VECTOR ($IT_MSB downto 0);"
-puts $fp "          sigma : out SIGNED ($FP_MSB downto 0));"
-puts $fp "end cordic_memory;"
-puts $fp ""
-puts $fp "architecture Behavioral of cordic_memory is"
-puts $fp ""
-puts $fp "begin"
-puts $fp ""
-puts $fp "  process(iteration)"
-puts $fp "  begin"
-
-set first_x [lindex $x_list 0]
-set last_index [expr {[llength $x_list] - 1}]
-set last_x [lindex $x_list $last_index]
-
-puts $fp "    if iteration = \"[fix2bin $IT_WIDTH 0 0]\" then"
-puts $fp "      sigma <= (others => '0');"
-
-for {set i 1} {$i <= $last_index} {incr i} {
-
-    set x [lindex $x_list $i]
-    set sig [lindex $sig_list $i]
-
-    puts $fp "    elsif iteration = \"[fix2bin $IT_WIDTH 0 $x]\" then"
-    puts $fp "      sigma <= \"[fix2bin $IW $FW $sig]\";"
-}
-
-puts $fp "    else"
-puts $fp "      sigma <= (others => '0');"
-puts $fp "    end if;"
-puts $fp "  end process;"
-puts $fp ""
-puts $fp "end behavioral;"
-
-close $fp
-
-puts "Arquivo $output_file gerado com sucesso."
+write_memory \
+    [file join $OUTPUT_DIR "cordic_memory_trigon.vhd"] \
+    "cordic_memory_trigon" \
+    "sigma_trigonometric"
