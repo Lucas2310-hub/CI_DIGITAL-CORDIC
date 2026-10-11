@@ -11,7 +11,7 @@ entity cordic_param is
 	Generic(
 		WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
 		ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS;
-		PIPELINE: boolean := FALSE);
+		PIPELINE: boolean := CFG.PIPELINED);
 	Port(
 	-- enter port declarations here
 		clk, reset, start: in std_logic;

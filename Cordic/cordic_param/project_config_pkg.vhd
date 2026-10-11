@@ -15,7 +15,8 @@ package project_config_pkg is
         DATA_WIDTH => 32,
         INT_BITS  => 4,
         FRAC_BITS => 28,
-        ITERATIONS => 20
+        ITERATIONS => 20,
+        PIPELINED => FALSE
     );
 
 end package;

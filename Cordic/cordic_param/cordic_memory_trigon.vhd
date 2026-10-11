@@ -8,7 +8,6 @@ entity cordic_memory_trigon is
 end cordic_memory_trigon;
 
 architecture Behavioral of cordic_memory_trigon is
-
 begin
 
   process(iteration)
@@ -20,42 +19,44 @@ begin
     elsif iteration = "00010" then
       sigma <= "00000011111010110110111010111111";
     elsif iteration = "00011" then
-      sigma <= "00000001111111010101101110101010";
+      sigma <= "00000001111111010101101110101001";
     elsif iteration = "00100" then
-      sigma <= "00000000111111111010101011011110";
+      sigma <= "00000000111111111010101011011101";
     elsif iteration = "00101" then
-      sigma <= "00000000011111111111010101010111";
+      sigma <= "00000000011111111111010101010110";
     elsif iteration = "00110" then
-      sigma <= "00000000001111111111111010101011";
+      sigma <= "00000000001111111111111010101010";
     elsif iteration = "00111" then
       sigma <= "00000000000111111111111111010101";
     elsif iteration = "01000" then
-      sigma <= "00000000000011111111111111111011";
+      sigma <= "00000000000011111111111111111010";
     elsif iteration = "01001" then
       sigma <= "00000000000001111111111111111111";
     elsif iteration = "01010" then
-      sigma <= "00000000000001000000000000000000";
+      sigma <= "00000000000000111111111111111111";
     elsif iteration = "01011" then
-      sigma <= "00000000000000100000000000000000";
+      sigma <= "00000000000000011111111111111111";
     elsif iteration = "01100" then
-      sigma <= "00000000000000010000000000000000";
+      sigma <= "00000000000000001111111111111111";
     elsif iteration = "01101" then
-      sigma <= "00000000000000001000000000000000";
+      sigma <= "00000000000000000111111111111111";
     elsif iteration = "01110" then
-      sigma <= "00000000000000000100000000000000";
+      sigma <= "00000000000000000011111111111111";
     elsif iteration = "01111" then
-      sigma <= "00000000000000000010000000000000";
+      sigma <= "00000000000000000001111111111111";
     elsif iteration = "10000" then
-      sigma <= "00000000000000000001000000000000";
+      sigma <= "00000000000000000000111111111111";
     elsif iteration = "10001" then
-      sigma <= "00000000000000000000100000000000";
+      sigma <= "00000000000000000000011111111111";
     elsif iteration = "10010" then
-      sigma <= "00000000000000000000010000000000";
+      sigma <= "00000000000000000000001111111111";
     elsif iteration = "10011" then
-      sigma <= "00000000000000000000001000000000";
+      sigma <= "00000000000000000000000111111111";
+    elsif iteration = "10100" then
+      sigma <= "00000000000000000000000011111111";
     else
       sigma <= (others => '0');
     end if;
   end process;
 
-end behavioral;
+end Behavioral;
