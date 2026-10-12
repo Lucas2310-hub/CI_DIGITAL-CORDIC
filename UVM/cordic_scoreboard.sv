@@ -56,9 +56,10 @@ class cordic_scoreboard extends uvm_scoreboard;
         width = cfg.width;
     endfunction
 
-    virtual function void write(cordic_item trans);
-        assert(fifo.try_put(trans)) else `uvm_error("SCB","FIFO full");
-    endfunction
+virtual function void write(cordic_item trans);
+    if (!fifo.try_put(trans))
+        `uvm_error("SCB", "FIFO full")
+endfunction
 
     task run_phase(uvm_phase phase);
         cordic_item batch[BATCH_SIZE];

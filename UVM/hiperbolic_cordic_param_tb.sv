@@ -31,7 +31,7 @@ module hiperbolic_cordic_param_tb;
     //---------------------------------------------
     // DUT
     //---------------------------------------------
-    hiperbolic_cordic_param
+    cordic_param
     #(
         .WIDTH(WIDTH),
         .ITERATIONS(ITERATIONS),
