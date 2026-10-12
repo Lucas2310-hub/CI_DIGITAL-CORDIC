@@ -51,6 +51,8 @@ class cordic_monitor extends uvm_monitor;
     virtual task run_phase(uvm_phase phase);
         bit prev_fin;
         cordic_item t;
+        int unsigned input_count = 0;
+        int unsigned output_count = 0;
 
         prev_fin = 0;
 
@@ -69,8 +71,10 @@ class cordic_monitor extends uvm_monitor;
 
             if (cfg.pipeline_mode) begin
                 // Em pipeline, start identifica cada entrada valida.
-                if (vif.start === 1'b1)
+                if (vif.start === 1'b1) begin
                     pending_queue.push_back(capture_input());
+                    input_count++;
+                end
 
                 // finished e o start atrasado pelo datapath.
                 // Portanto, pode ficar alto em ciclos consecutivos.
@@ -81,6 +85,7 @@ class cordic_monitor extends uvm_monitor;
                     else begin
                         t = pending_queue.pop_front();
                         publish_result(t);
+                        output_count++;
                     end
                 end
             end

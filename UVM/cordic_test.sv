@@ -57,51 +57,73 @@ class cordic_test extends uvm_test;
     //--------------------------------------------------
     virtual task run_phase(uvm_phase phase);
         bit timed_out;
+        bit sequence_finished;
         time timeout_limit;
 
         phase.raise_objection(this);
 
+        timed_out = 0;
+        sequence_finished = 0;
+
+        // Timeout calculado a partir da configuração do DUT.
+        timeout_limit =
+            (seq.num_transactions *
+            (env.cfg.iterations + 10) + 100) * 10ns;
+
         `uvm_info("CORDIC_TEST",
             $sformatf("Starting CORDIC sequence: N=%0d, mode=%0d, mixed=%0d",
-                      seq.num_transactions, seq.default_mode, seq.mixed_modes),
+                        seq.num_transactions,
+                        seq.default_mode,
+                        seq.mixed_modes),
             UVM_LOW)
 
-        // Inicia a sequência no sequencer do agent.
-        seq.start(env.agent.sequencer);
-
-        // Margem conservadora, considerando clock de 10 ns do TB.
-        // Abrange tanto o processamento sequencial quanto a pipeline.
-        timeout_limit = (seq.num_transactions * (env.cfg.iterations + 10) + 100) * 10ns;
-        timed_out = 0;
-
+        // Execução da sequência e supervisão em paralelo.
         fork
             begin
-                wait (env.scoreboard.total_transactions >= seq.num_transactions);
+                seq.start(env.agent.sequencer);
+                sequence_finished = 1;
+
+                // Aguarda o processamento de todas as transações.
+                wait (env.scoreboard.total_transactions >=
+                        seq.num_transactions);
             end
+
             begin
                 #(timeout_limit);
                 timed_out = 1;
             end
         join_any
+
         disable fork;
 
         if (timed_out)
             `uvm_fatal("CORDIC_TEST",
-                $sformatf("Timeout: processadas=%0d, esperadas=%0d",
-                          env.scoreboard.total_transactions, seq.num_transactions))
+                $sformatf(
+                    "Timeout: sequence_finished=%0d, processadas=%0d, esperadas=%0d",
+                    sequence_finished,
+                    env.scoreboard.total_transactions,
+                    seq.num_transactions))
+
+        if (!sequence_finished)
+            `uvm_fatal("CORDIC_TEST",
+                "Sequencia nao finalizada")
 
         if (env.scoreboard.total_transactions != seq.num_transactions)
-            `uvm_fatal("CORDIC_TEST", "Quantidade de transacoes verificada incorreta")
+            `uvm_fatal("CORDIC_TEST",
+                "Quantidade de transacoes verificada incorreta")
 
         if (env.scoreboard.failed_transactions != 0)
             `uvm_error("CORDIC_TEST",
-                $sformatf("Teste com %0d falhas", env.scoreboard.failed_transactions))
+                $sformatf("Teste com %0d falhas",
+                            env.scoreboard.failed_transactions))
 
         `uvm_info("CORDIC_TEST",
-            $sformatf("Sequence finished. Processadas=%0d, aprovadas=%0d, falhas=%0d",
-                      env.scoreboard.total_transactions,
-                      env.scoreboard.passed_transactions,
-                      env.scoreboard.failed_transactions), UVM_LOW)
+            $sformatf(
+                "Sequence finished. Processadas=%0d, aprovadas=%0d, falhas=%0d",
+                env.scoreboard.total_transactions,
+                env.scoreboard.passed_transactions,
+                env.scoreboard.failed_transactions),
+            UVM_LOW)
 
         phase.drop_objection(this);
     endtask
