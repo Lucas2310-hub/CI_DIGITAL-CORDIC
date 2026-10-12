@@ -11,6 +11,7 @@ interface hiperbolic_cordic_param_if #(parameter int WIDTH = 12) (input logic cl
 
     // Entradas
     logic start;
+    logic mode; // 0: hyperbolic, 1: trigonometric (circular)
     logic [WIDTH-1:0] x;
     logic [WIDTH-1:0] y;
     logic [WIDTH-1:0] z;
@@ -29,7 +30,7 @@ interface hiperbolic_cordic_param_if #(parameter int WIDTH = 12) (input logic cl
         input  z_res, finished;
         
         // Sinais que o TB escreve (entradas do DUT)
-        output start, x, y, z;
+        output start, mode, x, y, z;
     endclocking
 
     // Modport para o Testbench
@@ -42,23 +43,22 @@ interface hiperbolic_cordic_param_if #(parameter int WIDTH = 12) (input logic cl
         input  clk,
         input  rst,
         input  start,
-        input   x,
-        input   y,
-        input   z,
-        output  x_res,
-        output  y_res,
-        output  z_res,
+        input  mode,
+        input  x,
+        input  y,
+        input  z,
+        output x_res,
+        output y_res,
+        output z_res,
         output finished
     );
 
-
     initial begin
         start = 0;
+        mode = 0;
         x = '0;
         y = '0;
         z = '0;
     end
 
-
 endinterface
-

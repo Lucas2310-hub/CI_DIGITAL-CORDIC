@@ -39,6 +39,9 @@ class cordic_agent extends uvm_agent;
       uvm_config_db#(cordic_agent_config)::set(this, "driver",   "agent_cfg", cfg);
       uvm_config_db#(cordic_agent_config)::set(this, "monitor",  "agent_cfg", cfg);
       uvm_config_db#(cordic_agent_config)::set(this, "sequencer","agent_cfg", cfg);
+
+      uvm_config_db#(virtual hiperbolic_cordic_param_if)::set(
+          this, "monitor", "vif", cfg.vif);
     endfunction
 
     virtual function void connect_phase(uvm_phase phase);

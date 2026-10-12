@@ -1,4 +1,5 @@
-// cordic_reference_model.sv - incluir antes do scoreboard
+
+ // cordic_reference_model.sv - incluir antes do scoreboard
 package cordic_reference_model;
   typedef struct {
     longint signed x, y, z;
@@ -44,6 +45,11 @@ package cordic_reference_model;
     endcase
   endfunction
 
+  // Angulo da microiteracao circular (em radianos).
+  function automatic real cordic_atan(input int j);
+    return $atan(2.0 ** (-j));
+  endfunction
+
   // Normaliza um inteiro ao complemento de dois com 'width' bits.
   // Reproduz wrap-around, sem saturacao.
   function automatic longint signed cordic_wrap(
@@ -55,27 +61,27 @@ package cordic_reference_model;
 
   // Arredondamento do TCL: round(value * 2^FW), constantes positivas.
   function automatic longint signed cordic_sigma(
-      input int j, input int fw, input int width);
+      input int j, input int fw, input int width, input bit mode = 0);
     real q;
-    q = $floor(cordic_atanh(j) * (2.0 ** fw) + 0.5);
+    q = $floor((mode ? cordic_atan(j) : cordic_atanh(j)) * (2.0 ** fw) + 0.5);
     return cordic_wrap(longint'(q), width);
   endfunction
 
   // Uma microiteracao; atualiza x/y simultaneamente.
   function automatic cordic_fixed_result_t cordic_step(
       input cordic_fixed_result_t state,
-      input int j, input int fw, input int width);
+      input int j, input int fw, input int width, input bit mode = 0);
     cordic_fixed_result_t next_state;
     longint signed sigma, dx, dy;
-    sigma = cordic_sigma(j, fw, width);
+    sigma = cordic_sigma(j, fw, width, mode);
     dx = state.y >>> j;
     dy = state.x >>> j;
     if (state.y < 0) begin
-      next_state.x = cordic_wrap(state.x + dx, width);
+      next_state.x = cordic_wrap(mode ? state.x - dx : state.x + dx, width);
       next_state.y = cordic_wrap(state.y + dy, width);
       next_state.z = cordic_wrap(state.z - sigma, width);
     end else begin
-      next_state.x = cordic_wrap(state.x - dx, width);
+      next_state.x = cordic_wrap(mode ? state.x + dx : state.x - dx, width);
       next_state.y = cordic_wrap(state.y - dy, width);
       next_state.z = cordic_wrap(state.z + sigma, width);
     end
@@ -84,51 +90,66 @@ package cordic_reference_model;
 
   function automatic cordic_fixed_result_t cordic_reference(
       input longint signed x0, y0, z0,
-      input int width, fw, iterations);
+      input int width, fw, iterations, input bit mode = 0);
     cordic_fixed_result_t state;
     state.x = cordic_wrap(x0, width);
     state.y = cordic_wrap(y0, width);
     state.z = cordic_wrap(z0, width);
     for (int j = 1; j <= iterations; j++) begin
-      state = cordic_step(state, j, fw, width);
-      if ((j == 4) || (j == 13))
-        state = cordic_step(state, j, fw, width);
+      state = cordic_step(state, j, fw, width, mode);
+      if (!mode && ((j == 4) || (j == 13)))
+        state = cordic_step(state, j, fw, width, mode);
     end
     return state;
   endfunction
 
   // Alcance angular idealizado das microiteracoes.
-  function automatic real cordic_angle_limit(input int iterations);
-    real limit_angle = 0.0;
+  function automatic real cordic_angle_limit(
+      input int iterations, input bit mode = 0);
+    real limit_angle;
+    limit_angle = 0.0;
     for (int j = 1; j <= iterations; j++) begin
-      limit_angle += cordic_atanh(j);
-      if ((j == 4) || (j == 13))
+      limit_angle += mode ? cordic_atan(j) : cordic_atanh(j);
+      if (!mode && ((j == 4) || (j == 13)))
         limit_angle += cordic_atanh(j);
     end
     return limit_angle;
   endfunction
 
-  // Referencia matematica do modo vetorizacao hiperbólico.
-  // Validade: x0 > 0, |y0| < x0, e angulo requerido dentro do alcance.
+  // Referencia matematica dos modos de vetorizacao.
+  // Hiperbolico: x0 > 0, |y0| < x0; circular: x0 > 0.
+  // Ambos requerem angulo dentro do alcance iterativo.
   function automatic cordic_real_result_t cordic_theoretical(
-      input real x0, y0, z0, input int iterations);
+      input real x0, y0, z0, input int iterations, input bit mode = 0);
     cordic_real_result_t result;
     real ratio, angle, gain;
     result = '{default:0};
-    if (x0 <= 0.0 || y0 >= x0 || y0 <= -x0)
-      return result;
-    ratio = y0 / x0;
-    angle = 0.5 * $ln((1.0 + ratio) / (1.0 - ratio));
-    if ((angle > cordic_angle_limit(iterations)) ||
-        (angle < -cordic_angle_limit(iterations)))
+    if (mode) begin
+      // Vetorizacao circular: angulo em radianos, para x0 positivo.
+      if (x0 <= 0.0)
+        return result;
+      angle = $atan(y0 / x0);
+    end else begin
+      if (x0 <= 0.0 || y0 >= x0 || y0 <= -x0)
+        return result;
+      ratio = y0 / x0;
+      angle = 0.5 * $ln((1.0 + ratio) / (1.0 - ratio));
+    end
+    if ((angle > cordic_angle_limit(iterations, mode)) ||
+        (angle < -cordic_angle_limit(iterations, mode)))
       return result;
     gain = 1.0;
     for (int j = 1; j <= iterations; j++) begin
-      gain *= $sqrt(1.0 - (2.0 ** (-2*j)));
-      if ((j == 4) || (j == 13))
+      if (mode)
+        gain *= $sqrt(1.0 + (2.0 ** (-2*j)));
+      else begin
         gain *= $sqrt(1.0 - (2.0 ** (-2*j)));
+        if ((j == 4) || (j == 13))
+          gain *= $sqrt(1.0 - (2.0 ** (-2*j)));
+      end
     end
-    result.x = gain * $sqrt(x0*x0 - y0*y0);
+    result.x = mode ? gain * $sqrt(x0*x0 + y0*y0)
+                    : gain * $sqrt(x0*x0 - y0*y0);
     result.y = 0.0;
     result.z = z0 + angle;
     result.valid = 1;

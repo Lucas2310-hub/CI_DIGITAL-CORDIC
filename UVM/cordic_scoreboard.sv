@@ -35,10 +35,10 @@ class cordic_scoreboard extends uvm_scoreboard;
 
     // Função para obter absoluto de número real
     function real real_abs(real v);
-	if (v < 0.0)
-	    real_abs = -v;
-	else
-	    real_abs = v;
+        if (v < 0.0)
+            real_abs = -v;
+        else
+            real_abs = v;
     endfunction
     
     function new(string name, uvm_component parent);
@@ -49,47 +49,46 @@ class cordic_scoreboard extends uvm_scoreboard;
     function void build_phase(uvm_phase phase);
         super.build_phase(phase);
 
-
         if (!uvm_config_db#(cordic_agent_config)::get(this, "", "agent_cfg", cfg))
             `uvm_fatal("SCB", "cordic_agent_config not found")
 
         fifo = cordic_fifo::type_id::create("fifo", this);
-	width = cfg.width;
+        width = cfg.width;
     endfunction
 
     virtual function void write(cordic_item trans);
-	assert(fifo.try_put(trans)) else `uvm_error("SCB","FIFO full");
+        assert(fifo.try_put(trans)) else `uvm_error("SCB","FIFO full");
     endfunction
 
     task run_phase(uvm_phase phase);
-	cordic_item batch[BATCH_SIZE];
-	int i;
+        cordic_item batch[BATCH_SIZE];
+        int i;
 
-	forever begin
+        forever begin
 
-        // Coleta batch
-	    for(i=0; i<BATCH_SIZE; i++) begin
-		    fifo.get(batch[i]);
-	    end
+            // Coleta batch
+            for(i=0; i<BATCH_SIZE; i++) begin
+                fifo.get(batch[i]);
+            end
 
-        // Processa batch
-	    for(i=0; i<BATCH_SIZE; i++) begin
-		    process_transaction(batch[i]);
-	    end
+            // Processa batch
+            for(i=0; i<BATCH_SIZE; i++) begin
+                process_transaction(batch[i]);
+            end
 
-        // Calcula MSE do batch
-        if (batch_counter > 0) begin
-            real mse_batch = mse_accum_batch / batch_counter;
+            // Calcula MSE do batch
+            if (batch_counter > 0) begin
+                real mse_batch = mse_accum_batch / batch_counter;
 
-            `uvm_info("SCB",
-                $sformatf("Batch MSE = %e", mse_batch),
-                UVM_LOW)
+                `uvm_info("SCB",
+                    $sformatf("Batch MSE = %e", mse_batch),
+                    UVM_LOW)
 
-            // Reset batch
-            mse_accum_batch = 0.0;
-            batch_counter = 0;
-        end        
-	end
+                // Reset batch
+                mse_accum_batch = 0.0;
+                batch_counter = 0;
+            end        
+        end
     endtask
 
     // Analysis port write method
@@ -111,8 +110,10 @@ class cordic_scoreboard extends uvm_scoreboard;
         z_in  = cordic_wrap(longint'($signed(trans.z)), cfg.width);
         z_dut = cordic_wrap(longint'($signed(trans.z_res)), cfg.width);
 
+        // Seleciona o modelo CORDIC conforme o modo da transacao.
         reference = cordic_reference(x_in, y_in, z_in,
-                                     cfg.width, cfg.fw, cfg.iterations);
+                                     cfg.width, cfg.fw, cfg.iterations,
+                                     trans.mode);
         error_lsb = z_dut - reference.z;
 
         // Apenas a referencia digital determina PASS/FAIL.
@@ -132,7 +133,7 @@ class cordic_scoreboard extends uvm_scoreboard;
         ideal = cordic_theoretical(real'(x_in)/scale,
                                   real'(y_in)/scale,
                                   real'(z_in)/scale,
-                                  cfg.iterations);
+                                  cfg.iterations, trans.mode);
         if (ideal.valid) begin
             error_real = (real'(z_dut)/scale) - ideal.z;
             squared_error = error_real * error_real;
@@ -210,4 +211,3 @@ class cordic_scoreboard extends uvm_scoreboard;
     endfunction
     
 endclass
-

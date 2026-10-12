@@ -8,15 +8,25 @@ class cordic_item extends uvm_sequence_item;
 
     cordic_agent_config cfg;
     int unsigned width;
+
+    rand bit mode; // 0: hyperbolic, 1: circular
     rand logic [2:0] decimal;
     rand logic [MAX_WIDTH-5:0] frac;
+
     logic [MAX_WIDTH-1:0] x;
     logic [MAX_WIDTH-1:0] y;
+    logic [MAX_WIDTH-1:0] z;
     logic [MAX_WIDTH-1:0] z_res;
+
     int quartil;
 
     // Covergroup
     covergroup cordic_coverage with function sample();
+        coverpoint mode {
+            bins hyperbolic = {0};
+            bins circular   = {1};
+        }
+
         coverpoint decimal {
             bins low  = {[1:2]};
             bins mid  = {[3:4]};
@@ -33,6 +43,7 @@ class cordic_item extends uvm_sequence_item;
         coverpoint frac;
 
         cross decimal, quartil;
+        cross mode, decimal;
     endgroup
 
     function new(string name = "cordic_item");
@@ -50,6 +61,7 @@ class cordic_item extends uvm_sequence_item;
 
         x = {1'b0, decimal+1, frac}>>(MAX_WIDTH-width);
         y = {1'b0, decimal-1, frac}>>(MAX_WIDTH-width);
+        z = '0;
 
         step = (1 << (width-4)) / 4;
         xv = x & ((1 << (width-4)) - 1);
@@ -58,11 +70,13 @@ class cordic_item extends uvm_sequence_item;
         else if (xv < 2*step) quartil = 1;
         else if (xv < 3*step) quartil = 2;
         else quartil = 3;
-
     endfunction
 
     function string convert2string();
-        return $sformatf("x=0x%h | y=0x%h -> z_res=0x%h", x, y, z_res);
+        return $sformatf(
+            "mode=%0d | x=0x%h | y=0x%h | z=0x%h -> z_res=0x%h",
+            mode, x, y, z, z_res
+        );
     endfunction
-endclass
 
+endclass

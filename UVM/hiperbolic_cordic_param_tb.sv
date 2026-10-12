@@ -38,9 +38,10 @@ module hiperbolic_cordic_param_tb;
         .PIPELINE(PIPELINE_MODE)
     )
     dut (
-        .clk      (clk),            
+        .clk      (clk),
         .start    (hcp_if0.start),
-        .reset    (rst),            
+        .mode     (hcp_if0.mode), // 0 hyperbolic, 1 circular
+        .reset    (rst),
         .x        (hcp_if0.x),
         .y        (hcp_if0.y),
         .z        (hcp_if0.z),
@@ -49,7 +50,6 @@ module hiperbolic_cordic_param_tb;
         .z_res    (hcp_if0.z_res),
         .finished (hcp_if0.finished)
     );
-
 
     //---------------------------------------------
     // Clock
