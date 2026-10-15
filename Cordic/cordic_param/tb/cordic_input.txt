@@ -1,0 +1,2 @@
+-- mode x y z (hexadecimal; WIDTH=32)
+0 30000000 10000000 00000000
