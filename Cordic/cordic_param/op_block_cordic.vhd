@@ -148,13 +148,13 @@ BEGIN
                  else z_reg;
 	
 	-- Shifters
-	SHIFTER_X : PROCESS(x_mux_int, counter_in)
+	SHIFTER_X : PROCESS(mode, x_mux_int, counter_in)
 	VARIABLE shift_amt : integer;
 	VARIABLE shifting  : STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	BEGIN
 		shift_amt := to_integer(counter_in);
 
-		IF shift_amt = 0 THEN
+		IF shift_amt = 0 AND mode = '0' THEN
 		        shifting := (OTHERS => '0');
 		ELSE
 		        shifting := std_logic_vector(shift_right(signed(x_mux_int), shift_amt));
@@ -164,13 +164,13 @@ BEGIN
 	END PROCESS;
 
 
-	SHIFTER_Y : PROCESS(y_mux_int, counter_in)
+	SHIFTER_Y : PROCESS(mode, y_mux_int, counter_in)
 	VARIABLE shift_amt : integer;
 	VARIABLE shifting  : STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	BEGIN
 		shift_amt := to_integer(counter_in);
 
-		IF shift_amt = 0 THEN
+		IF shift_amt = 0 AND mode = '0' THEN
 		        shifting := (OTHERS => '0');
 		ELSE
 		        shifting := std_logic_vector(shift_right(signed(y_mux_int), shift_amt));
