@@ -16,7 +16,7 @@ package project_config_pkg is
         INT_BITS  => 4,
         FRAC_BITS => 28,
         ITERATIONS => 20,
-        PIPELINED => FALSE
+        PIPELINED => TRUE
     );
 
 end package;

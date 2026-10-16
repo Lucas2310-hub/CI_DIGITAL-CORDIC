@@ -4,7 +4,7 @@
 # Configuracao
 # --------------------------------------------------------
 # Os parâmetros devem vir de config_project.tcl.
-foreach parameter {FP_WIDTH IW FW ITERATIONS OUTPUT_DIR ROUND_MODE} {
+foreach parameter {FP_WIDTH IW FW ITERATIONS OUTPUT_DIR} {
     if {![info exists $parameter]} {
         error "Parâmetro obrigatório não definido: $parameter"
     }
@@ -87,7 +87,7 @@ proc sigma_hyperbolic {iteration} {
 }
 
 proc sigma_trigonometric {iteration} {
-    return [expr {atan(pow(2.0, -$iteration))}]
+    return [expr {atan(pow(2.0, -($iteration-1)))}]
 }
 
 # --------------------------------------------------------
