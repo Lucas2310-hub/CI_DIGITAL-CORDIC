@@ -121,8 +121,12 @@ BEGIN
 
 			ALPHAS(1) <= ALPHAS_hip(1) WHEN mode=HYPERBOLIC_MODE ELSE ALPHAS_trig(1);
 
-            x_shift(1) <= shift_right(signed(x), 1);
-            y_shift(1) <= shift_right(signed(y), 1);
+            x_shift(1) <= shift_right(signed(x), 1)
+				when mode = HYPERBOLIC_MODE
+				else signed(x);	
+            y_shift(1) <= shift_right(signed(y), 1)
+				when mode = HYPERBOLIC_MODE
+				else signed(y);	
 			-- SUMs and SUBs
             x_calc(1) <= signed(x) + y_shift(1)
                          when ((mode = HYPERBOLIC_MODE and y(y'HIGH) = '1') or
@@ -140,8 +144,12 @@ BEGIN
 				when mode_reg(j-1) = HYPERBOLIC_MODE
 				else ALPHAS_trig(j);		
 
-			x_shift(j) <= shift_right(x_reg(j-1), j);
-            y_shift(j) <= shift_right(y_reg(j-1), j);
+			x_shift(j) <= shift_right(x_reg(j-1), j) 
+				when mode_reg(j-1) = HYPERBOLIC_MODE
+				else shift_right(x_reg(j-1), j-1);
+            y_shift(j) <= shift_right(y_reg(j-1), j)
+				when mode_reg(j-1) = HYPERBOLIC_MODE
+				else shift_right(y_reg(j-1), j-1);
 			
 			-- Double iteration in one clock's cycle for 4 and 13 iterations
 			INTERMEDIATE_ITERATION: IF (j=4 OR j=13) GENERATE
