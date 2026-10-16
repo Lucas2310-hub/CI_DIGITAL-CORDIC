@@ -28,7 +28,7 @@ end op_block_cordic;
 ARCHITECTURE Behavioral OF op_block_cordic IS
 	
 	SIGNAL fst_it, load, finished_sig: STD_LOGIC;
-	SIGNAL counter_out: UNSIGNED(4 DOWNTO 0);
+	SIGNAL counter_out, counter_in: UNSIGNED(4 DOWNTO 0);
 	SIGNAL x_mux_int, y_mux_int, z_mux_int: STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	SIGNAL x_mux, y_mux, z_mux: STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	SIGNAL x_shift, x_shift_int, y_shift, y_shift_int: STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
@@ -72,7 +72,8 @@ BEGIN
 	
 	fst_it 		<= 	'1' when counter_out = (counter_out'RANGE => '0') else
 				'0';
-	iteration	<= std_logic_vector(counter_out);
+	counter_in 	<= 	counter_out-1 when mode ='1' AND fst_it='0' else counter_out;
+	iteration	<= std_logic_vector(counter_in);
 
 	REGISTERS: PROCESS(clk, rst_op)
 	BEGIN
@@ -94,11 +95,11 @@ BEGIN
 	END PROCESS REGISTERS;
 
 	-- Intermediate shifters to repeated iterations
-	SHIFTER_INT_X: PROCESS(x_reg,counter_out)
+	SHIFTER_INT_X: PROCESS(x_reg,counter_in)
 	VARIABLE shift_amt: integer;
 	VARIABLE shifting : STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	BEGIN
-		shift_amt := to_integer(counter_out);		
+		shift_amt := to_integer(counter_in);		
 
 		IF shift_amt = 0 THEN
 			shifting := (OTHERS => '0');
@@ -109,11 +110,11 @@ BEGIN
 		x_shift_int <= shifting;
 	END PROCESS SHIFTER_INT_X;
 
-	SHIFTER_INT_Y : PROCESS(y_reg, counter_out)
+	SHIFTER_INT_Y : PROCESS(y_reg, counter_in)
     	VARIABLE shift_amt : integer;
     	VARIABLE shifting  : STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	BEGIN
-    		shift_amt := to_integer(counter_out);
+    		shift_amt := to_integer(counter_in);
 
 		IF shift_amt = 0 THEN
 		        shifting := (OTHERS => '0');
@@ -135,23 +136,23 @@ BEGIN
 				
 	-- Itermediate muxes
     x_mux_int <= std_logic_vector(x_calc_int)
-                 when ((to_integer(counter_out) = 4 or to_integer(counter_out) = 13) and mode = '0')
+                 when ((to_integer(counter_in) = 4 or to_integer(counter_in) = 13) and mode = '0')
                  else x_reg;
 
     y_mux_int <= std_logic_vector(y_calc_int)
-                 when ((to_integer(counter_out) = 4 or to_integer(counter_out) = 13) and mode = '0')
+                 when ((to_integer(counter_in) = 4 or to_integer(counter_in) = 13) and mode = '0')
                  else y_reg;
 
     z_mux_int <= std_logic_vector(z_calc_int)
-                 when ((to_integer(counter_out) = 4 or to_integer(counter_out) = 13) and mode = '0')
+                 when ((to_integer(counter_in) = 4 or to_integer(counter_in) = 13) and mode = '0')
                  else z_reg;
 	
 	-- Shifters
-	SHIFTER_X : PROCESS(x_mux_int, counter_out)
+	SHIFTER_X : PROCESS(x_mux_int, counter_in)
 	VARIABLE shift_amt : integer;
 	VARIABLE shifting  : STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	BEGIN
-		shift_amt := to_integer(counter_out);
+		shift_amt := to_integer(counter_in);
 
 		IF shift_amt = 0 THEN
 		        shifting := (OTHERS => '0');
@@ -163,11 +164,11 @@ BEGIN
 	END PROCESS;
 
 
-	SHIFTER_Y : PROCESS(y_mux_int, counter_out)
+	SHIFTER_Y : PROCESS(y_mux_int, counter_in)
 	VARIABLE shift_amt : integer;
 	VARIABLE shifting  : STD_LOGIC_VECTOR(WIDTH-1 DOWNTO 0);
 	BEGIN
-		shift_amt := to_integer(counter_out);
+		shift_amt := to_integer(counter_in);
 
 		IF shift_amt = 0 THEN
 		        shifting := (OTHERS => '0');

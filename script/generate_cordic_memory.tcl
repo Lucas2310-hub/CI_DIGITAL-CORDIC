@@ -87,7 +87,7 @@ proc sigma_hyperbolic {iteration} {
 }
 
 proc sigma_trigonometric {iteration} {
-    return [expr {atan(pow(2.0, -($iteration-1)))}]
+    return [expr {atan(pow(2.0, -$iteration))}]
 }
 
 # --------------------------------------------------------
@@ -166,7 +166,16 @@ proc write_memory {output_file entity_name sigma_function} {
     puts $fp "  process(iteration)"
     puts $fp "  begin"
     puts $fp "    if iteration = \"[unsigned_to_bin $IT_WIDTH 0]\" then"
-    puts $fp "      sigma <= (others => '0');"
+    if {$sigma_function eq "sigma_hyperbolic"} {
+        puts $fp "      sigma <= (others => '0');"
+    } elseif {$sigma_function eq "sigma_trigonometric"} {
+        set sigma_real [{*}$sigma_function 0.0]
+        set sigma_fixed [quantize_sigma $sigma_real]
+        set sigma_bin [signed_to_bin $FP_WIDTH $sigma_fixed]
+        puts $fp "      sigma <= \"$sigma_bin\";"
+    } else {
+        error "Função sigma desconhecida: $sigma_function"
+    }
 
     # Gera as iterações 1 até ITERATIONS, inclusive.
     for {set iteration 1} {$iteration <= $ITERATIONS} {incr iteration} {
