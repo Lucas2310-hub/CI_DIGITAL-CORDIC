@@ -51,8 +51,17 @@ class cordic_item extends uvm_sequence_item;
         cordic_coverage = new();
     endfunction
 
-    constraint reasonable_values {
-        decimal inside {[1:3'b110]};
+    // O item gera x = decimal+1+f e y = decimal-1+f.
+    // Para IW=4, o maior positivo representável é menor que 8.
+    // O modo circular tem ganho <= 1.647; decimal<=2 implica
+    // sqrt(x^2+y^2) < sqrt(4^2+2^2), logo x_res < 7.37.
+    // No modo hiperbólico, com ITERATIONS>=4, decimal<=6 mantém
+    // atanh(y/x) < atanh(6/8) ~= 0.973, abaixo do alcance iterativo.
+    constraint input_domain {
+        decimal inside {[3'd1:3'd6]};
+
+        if (mode == 1'b1)
+            decimal inside {[3'd1:3'd2]};
     }
 
     function void post_randomize();
