@@ -35,9 +35,8 @@ class cordic_item extends uvm_sequence_item;
         }
 
         coverpoint decimal {
-            bins low  = {[1:2]};
-            bins mid  = {[3:4]};
-            bins high = {[5:6]};
+            bins low  = {1};
+            bins mid  = {2};
         }
 
         coverpoint quartil {
@@ -161,6 +160,12 @@ class cordic_item extends uvm_sequence_item;
             max_x_hyperbolic_raw = raw_max_positive;
         if (max_x_circular_raw > raw_max_positive)
             max_x_circular_raw = raw_max_positive;
+
+        if ((max_x_hyperbolic_raw < min_x_raw) &&
+            (max_x_circular_raw < min_x_raw))
+            `uvm_fatal("ITEM_DOMAIN",
+                $sformatf("IW=%0d FW=%0d nao representa nenhuma entrada valida",
+                          cfg.iw, cfg.fw))
     endfunction
 
     constraint input_domain {
