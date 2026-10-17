@@ -90,11 +90,11 @@ class cordic_item extends uvm_sequence_item;
 
         min_x_raw = 2 * scale_int;
 
-        // Limite conservador simples: x<=3 implica y=x-2<=1 e y/x<=1/3.
-        // Esse ângulo fica abaixo da primeira microiteração circular e
-        // hiperbólica, portanto converge para qualquer ITERATIONS>=1.
-        hyperbolic_x_limit = 3.0;
-        circular_x_limit = 3.0;
+        // Limite simples: x<=10/3 implica y=x-2 e y/x<=0.4.
+        // atan(0.4) e atanh(0.4) ficam abaixo da primeira microiteracao
+        // circular e hiperbolica, mesmo com as constantes quantizadas.
+        hyperbolic_x_limit = 10.0 / 3.0;
+        circular_x_limit = 10.0 / 3.0;
 
         // Ganho circular limitado por 1.647. Resolve
         // 1.647*sqrt(x^2+(x-2)^2) <= max_positive.
