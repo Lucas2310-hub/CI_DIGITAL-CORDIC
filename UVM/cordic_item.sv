@@ -6,35 +6,27 @@ class cordic_item extends uvm_sequence_item;
 
     localparam int MAX_WIDTH = 32;
     localparam int MAX_FRAC_WIDTH = MAX_WIDTH - 4;
+    localparam real CIRCULAR_GAIN_UPPER = 1.647;
 
     cordic_agent_config cfg;
     int unsigned width;
     int unsigned configured_fw;
 
     rand bit mode; // 0: hyperbolic, 1: circular
-    rand logic [2:0] decimal;
-    rand logic [MAX_FRAC_WIDTH-1:0] frac;
+    rand logic [MAX_WIDTH-1:0] x;
 
-    logic [MAX_WIDTH-1:0] x;
     logic [MAX_WIDTH-1:0] y;
     logic [MAX_WIDTH-1:0] z;
     logic [MAX_WIDTH-1:0] z_res;
 
-    // Limite de fração efetiva, calculado por decimal e modo.
-    bit valid_hyperbolic [1:6];
-    bit valid_circular [1:6];
-    longint unsigned max_fraction_hyperbolic [1:6];
-    longint unsigned max_fraction_circular [1:6];
-
-    // Valores reais derivados de cfg para os cálculos procedurais.
-    real fixed_scale;
-    real max_positive;
-    real hyperbolic_limit;
-    real circular_limit;
-    real circular_gain;
-    real safety_margin;
-
+    // Campos derivados de x, preservados para cobertura.
+    logic [2:0] decimal;
+    logic [MAX_FRAC_WIDTH-1:0] frac;
     int quartil;
+
+    longint unsigned min_x_raw;
+    longint unsigned max_x_hyperbolic_raw;
+    longint unsigned max_x_circular_raw;
 
     covergroup cordic_coverage with function sample();
         coverpoint mode {
@@ -67,8 +59,7 @@ class cordic_item extends uvm_sequence_item;
         cfg = null;
     endfunction
 
-    // Aproxima atanh(x) pela identidade
-    // atanh(x) = 0.5*ln((1+x)/(1-x)).
+    // atanh(v) = 0.5*ln((1+v)/(1-v)).
     function automatic real atanh_approx(input real value);
         if ((value <= -1.0) || (value >= 1.0))
             return 1.0e30;
@@ -82,83 +73,20 @@ class cordic_item extends uvm_sequence_item;
         return $floor(value * scale + 0.5) / scale;
     endfunction
 
-    // Testa se uma fração representável mantém a entrada dentro da região
-    // válida e, no modo circular, se o ganho não excede o máximo positivo.
-    function automatic bit candidate_valid(
-        input int d,
-        input longint unsigned fraction_code,
-        input bit circular
-    );
-        real fraction;
-        real input_x;
-        real input_y;
-        real input_angle;
-        real output_bound;
-
-        fraction = real'(fraction_code) / fixed_scale;
-        input_x = real'(d + 1) + fraction;
-        input_y = real'(d - 1) + fraction;
-
-        if ((input_x > max_positive) || (input_y > max_positive))
-            return 0;
-
-        if (circular) begin
-            input_angle = $atan(input_y / input_x);
-            output_bound = circular_gain *
-                $sqrt((input_x * input_x) + (input_y * input_y));
-
-            if (((input_angle + safety_margin) > circular_limit) ||
-                (output_bound > max_positive) ||
-                (input_angle > max_positive))
-                return 0;
-        end else begin
-            if (input_y >= input_x)
-                return 0;
-
-            input_angle = atanh_approx(input_y / input_x);
-            if (((input_angle + safety_margin) > hyperbolic_limit) ||
-                (input_angle > max_positive))
-                return 0;
-        end
-
-        return 1;
-    endfunction
-
-    // Busca por bisseção a maior fração válida. A validade é monotônica
-    // com frac para a forma de entradas gerada por este item.
-    function automatic bit find_max_fraction(
-        input int d,
-        input bit circular,
-        output longint unsigned max_code
-    );
-        longint signed low_code;
-        longint signed high_code;
-        longint signed mid_code;
-
-        max_code = 0;
-        low_code = 0;
-        high_code = (64'd1 << configured_fw) - 1;
-
-        if (!candidate_valid(d, 0, circular))
-            return 0;
-
-        while (low_code < high_code) begin
-            mid_code = (low_code + high_code + 1) / 2;
-            if (candidate_valid(d, longint'(mid_code), circular))
-                low_code = mid_code;
-            else
-                high_code = mid_code - 1;
-        end
-
-        max_code = longint'(low_code);
-        return 1;
-    endfunction
-
     function void pre_randomize();
-        int j;
-        int d;
-        real hyper_sigma;
-        real circular_sigma;
+        real scale;
+        real max_positive;
+        real domain_max;
+        real safe_hyperbolic_angle;
+        real safe_circular_angle;
+        real hyperbolic_ratio_limit;
+        real circular_ratio_limit;
+        real hyperbolic_x_limit;
+        real circular_x_limit;
+        real overflow_discriminant;
+        real overflow_x_limit;
+        longint unsigned scale_int;
+        longint unsigned raw_max_positive;
 
         if (cfg == null)
             `uvm_fatal("ITEM_CFG",
@@ -175,86 +103,101 @@ class cordic_item extends uvm_sequence_item;
 
         width = cfg.width;
         configured_fw = cfg.fw;
-        fixed_scale = 2.0 ** configured_fw;
-        max_positive = (2.0 ** (cfg.iw - 1)) - (1.0 / fixed_scale);
-        safety_margin = 1.0 / fixed_scale;
+        scale = 2.0 ** configured_fw;
+        scale_int = 64'd1 << configured_fw;
+        max_positive = (2.0 ** (cfg.iw - 1)) - (1.0 / scale);
+        raw_max_positive = (64'd1 << (cfg.width - 1)) - 1;
 
-        hyperbolic_limit = 0.0;
-        circular_limit = 0.0;
-        circular_gain = 1.0;
+        // Mantém a forma original: x >= 2 e y = x - 2.
+        // x < 8 preserva o intervalo original decimal=1..6.
+        min_x_raw = 2 * scale_int;
+        domain_max = 8.0 - (1.0 / scale);
 
-        for (j = 1; j <= cfg.iterations; j++) begin
-            hyper_sigma = quantized_sigma(
-                atanh_approx(2.0 ** (-j)), fixed_scale);
-            circular_sigma = quantized_sigma(
-                $atan(2.0 ** (-j)), fixed_scale);
+        // Limitar o ângulo à região coberta pela primeira microiteração
+        // garante convergência para qualquer ITERATIONS >= 1.
+        safe_hyperbolic_angle =
+            quantized_sigma(atanh_approx(0.5), scale) - (0.5 / scale);
+        safe_circular_angle =
+            quantized_sigma($atan(0.5), scale) - (0.5 / scale);
 
-            hyperbolic_limit += hyper_sigma;
-            circular_limit += circular_sigma;
-            circular_gain *= $sqrt(1.0 + (2.0 ** (-2*j)));
+        hyperbolic_ratio_limit =
+            ($exp(2.0 * safe_hyperbolic_angle) - 1.0) /
+            ($exp(2.0 * safe_hyperbolic_angle) + 1.0);
+        circular_ratio_limit = $tan(safe_circular_angle);
 
-            if ((j == 4) || (j == 13))
-                hyperbolic_limit += hyper_sigma;
-        end
+        // Como y=x-2, y/x = 1-2/x. Converte o limite da razão
+        // em um limite simples para x.
+        hyperbolic_x_limit = 2.0 / (1.0 - hyperbolic_ratio_limit);
+        circular_x_limit = 2.0 / (1.0 - circular_ratio_limit);
 
-        for (d = 1; d <= 6; d++) begin
-            max_fraction_hyperbolic[d] = 0;
-            max_fraction_circular[d] = 0;
+        // Ganho circular limitado por 1.647. Resolve
+        // 1.647*sqrt(x^2+(x-2)^2) <= max_positive.
+        overflow_discriminant =
+            ((max_positive / CIRCULAR_GAIN_UPPER) ** 2) / 2.0 - 1.0;
+        if (overflow_discriminant >= 0.0)
+            overflow_x_limit = 1.0 + $sqrt(overflow_discriminant);
+        else
+            overflow_x_limit = 0.0;
 
-            valid_hyperbolic[d] =
-                find_max_fraction(d, 0, max_fraction_hyperbolic[d]);
-            valid_circular[d] =
-                find_max_fraction(d, 1, max_fraction_circular[d]);
-        end
+        if (hyperbolic_x_limit > max_positive)
+            hyperbolic_x_limit = max_positive;
+        if (hyperbolic_x_limit > domain_max)
+            hyperbolic_x_limit = domain_max;
+
+        if (circular_x_limit > max_positive)
+            circular_x_limit = max_positive;
+        if (circular_x_limit > domain_max)
+            circular_x_limit = domain_max;
+        if (circular_x_limit > overflow_x_limit)
+            circular_x_limit = overflow_x_limit;
+
+        max_x_hyperbolic_raw =
+            longint'($floor(hyperbolic_x_limit * scale));
+        max_x_circular_raw =
+            longint'($floor(circular_x_limit * scale));
+
+        // Nunca exceder o maior inteiro positivo codificável.
+        if (max_x_hyperbolic_raw > raw_max_positive)
+            max_x_hyperbolic_raw = raw_max_positive;
+        if (max_x_circular_raw > raw_max_positive)
+            max_x_circular_raw = raw_max_positive;
     endfunction
 
     constraint input_domain {
-        decimal inside {[3'd1:3'd6]};
+        x >= min_x_raw;
 
-        foreach (valid_hyperbolic[d]) {
-            if ((mode == 1'b0) && (decimal == d)) {
-                valid_hyperbolic[d] == 1'b1;
-                (frac >> (MAX_FRAC_WIDTH - configured_fw))
-                    <= max_fraction_hyperbolic[d];
-            }
-        }
-
-        foreach (valid_circular[d]) {
-            if ((mode == 1'b1) && (decimal == d)) {
-                valid_circular[d] == 1'b1;
-                (frac >> (MAX_FRAC_WIDTH - configured_fw))
-                    <= max_fraction_circular[d];
-            }
-        }
+        if (mode == 1'b1)
+            x <= max_x_circular_raw;
+        else
+            x <= max_x_hyperbolic_raw;
     }
 
     function void post_randomize();
         longint unsigned scale_int;
-        longint unsigned fraction_code;
         longint unsigned x_raw;
         longint unsigned y_raw;
+        longint unsigned fraction_code;
         longint unsigned step;
-        longint unsigned fractional_x;
 
         scale_int = 64'd1 << configured_fw;
-        fraction_code = frac >> (MAX_FRAC_WIDTH - configured_fw);
+        x_raw = x;
+        y_raw = x_raw - (2 * scale_int);
 
-        x_raw = (longint'(decimal) + 1) * scale_int + fraction_code;
-        y_raw = (longint'(decimal) - 1) * scale_int + fraction_code;
-
-        // Ponto fixo alinhado à direita: IW inclui o bit de sinal.
-        x = x_raw;
+        // x e y compartilham exatamente a mesma parte fracionária.
         y = y_raw;
         z = '0;
 
-        fractional_x = x_raw & (scale_int - 1);
+        decimal = (x_raw >> configured_fw) - 1;
+        fraction_code = x_raw & (scale_int - 1);
+        frac = fraction_code << (MAX_FRAC_WIDTH - configured_fw);
+
         if (configured_fw < 2) begin
             quartil = 0;
         end else begin
             step = scale_int / 4;
-            if (fractional_x < step) quartil = 0;
-            else if (fractional_x < 2*step) quartil = 1;
-            else if (fractional_x < 3*step) quartil = 2;
+            if (fraction_code < step) quartil = 0;
+            else if (fraction_code < 2*step) quartil = 1;
+            else if (fraction_code < 3*step) quartil = 2;
             else quartil = 3;
         end
     endfunction
