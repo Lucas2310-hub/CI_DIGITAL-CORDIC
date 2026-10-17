@@ -159,7 +159,6 @@ class cordic_item extends uvm_sequence_item;
         int d;
         real hyper_sigma;
         real circular_sigma;
-        longint unsigned fraction_limit;
 
         if (cfg == null)
             `uvm_fatal("ITEM_CFG",
@@ -198,7 +197,6 @@ class cordic_item extends uvm_sequence_item;
                 hyperbolic_limit += hyper_sigma;
         end
 
-        fraction_limit = (64'd1 << configured_fw) - 1;
         for (d = 1; d <= 6; d++) begin
             max_fraction_hyperbolic[d] = 0;
             max_fraction_circular[d] = 0;
