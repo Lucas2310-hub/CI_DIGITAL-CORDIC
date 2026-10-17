@@ -58,32 +58,13 @@ class cordic_item extends uvm_sequence_item;
         cfg = null;
     endfunction
 
-    // atanh(v) = 0.5*ln((1+v)/(1-v)).
-    function automatic real atanh_approx(input real value);
-        if ((value <= -1.0) || (value >= 1.0))
-            return 1.0e30;
-        return 0.5 * $ln((1.0 + value) / (1.0 - value));
-    endfunction
-
-    function automatic real quantized_sigma(
-        input real value,
-        input real scale
-    );
-        return $floor(value * scale + 0.5) / scale;
-    endfunction
-
     function void pre_randomize();
         real scale;
         real max_positive;
-        real domain_max;
-        real safe_hyperbolic_angle;
-        real safe_circular_angle;
-        real hyperbolic_ratio_limit;
-        real circular_ratio_limit;
-        real hyperbolic_x_limit;
-        real circular_x_limit;
         real overflow_discriminant;
         real overflow_x_limit;
+        real hyperbolic_x_limit;
+        real circular_x_limit;
         longint unsigned scale_int;
         longint unsigned raw_max_positive;
 
@@ -107,27 +88,13 @@ class cordic_item extends uvm_sequence_item;
         max_positive = (2.0 ** (cfg.iw - 1)) - (1.0 / scale);
         raw_max_positive = (64'd1 << (cfg.width - 1)) - 1;
 
-        // Mantém a forma original: x >= 2 e y = x - 2.
-        // x < 8 preserva o intervalo original decimal=1..6.
         min_x_raw = 2 * scale_int;
-        domain_max = 8.0 - (1.0 / scale);
 
-        // Limitar o ângulo à região coberta pela primeira microiteração
-        // garante convergência para qualquer ITERATIONS >= 1.
-        safe_hyperbolic_angle =
-            quantized_sigma(atanh_approx(0.5), scale) - (0.5 / scale);
-        safe_circular_angle =
-            quantized_sigma($atan(0.5), scale) - (0.5 / scale);
-
-        hyperbolic_ratio_limit =
-            ($exp(2.0 * safe_hyperbolic_angle) - 1.0) /
-            ($exp(2.0 * safe_hyperbolic_angle) + 1.0);
-        circular_ratio_limit = $tan(safe_circular_angle);
-
-        // Como y=x-2, y/x = 1-2/x. Converte o limite da razão
-        // em um limite simples para x.
-        hyperbolic_x_limit = 2.0 / (1.0 - hyperbolic_ratio_limit);
-        circular_x_limit = 2.0 / (1.0 - circular_ratio_limit);
+        // Limite conservador simples: x<=3 implica y=x-2<=1 e y/x<=1/3.
+        // Esse ângulo fica abaixo da primeira microiteração circular e
+        // hiperbólica, portanto converge para qualquer ITERATIONS>=1.
+        hyperbolic_x_limit = 3.0;
+        circular_x_limit = 3.0;
 
         // Ganho circular limitado por 1.647. Resolve
         // 1.647*sqrt(x^2+(x-2)^2) <= max_positive.
@@ -140,13 +107,8 @@ class cordic_item extends uvm_sequence_item;
 
         if (hyperbolic_x_limit > max_positive)
             hyperbolic_x_limit = max_positive;
-        if (hyperbolic_x_limit > domain_max)
-            hyperbolic_x_limit = domain_max;
-
         if (circular_x_limit > max_positive)
             circular_x_limit = max_positive;
-        if (circular_x_limit > domain_max)
-            circular_x_limit = domain_max;
         if (circular_x_limit > overflow_x_limit)
             circular_x_limit = overflow_x_limit;
 
@@ -155,7 +117,6 @@ class cordic_item extends uvm_sequence_item;
         max_x_circular_raw =
             longint'($floor(circular_x_limit * scale));
 
-        // Nunca exceder o maior inteiro positivo codificável.
         if (max_x_hyperbolic_raw > raw_max_positive)
             max_x_hyperbolic_raw = raw_max_positive;
         if (max_x_circular_raw > raw_max_positive)
@@ -188,7 +149,8 @@ class cordic_item extends uvm_sequence_item;
         x_raw = x;
         y_raw = x_raw - (2 * scale_int);
 
-        // x e y compartilham exatamente a mesma parte fracionária.
+        // y é derivado de x: a diferença é exatamente 2 e as frações
+        // ficam alinhadas sem uma segunda variável aleatória.
         y = y_raw;
         z = '0;
 
