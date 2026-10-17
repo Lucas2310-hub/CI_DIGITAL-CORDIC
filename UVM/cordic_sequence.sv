@@ -21,6 +21,10 @@ class cordic_sequence extends uvm_sequence #(cordic_item);
 
         for (int i = 0; i < num_transactions; i++) begin
             trans_item = cordic_item::type_id::create($sformatf("cordic_item%0d", i));
+
+            // A configuração precisa estar no item antes de randomize(),
+            // pois pre_randomize() calcula os domínios válidos com ela.
+            trans_item.cfg   = p_sequencer.cfg;
             trans_item.width = p_sequencer.cfg.width;
 
             // Modo fixo ou alternado, mantendo os demais campos aleatórios.
