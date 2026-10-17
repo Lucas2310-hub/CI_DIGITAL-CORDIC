@@ -1,5 +1,5 @@
 
- // cordic_reference_model.sv - incluir antes do scoreboard
+// cordic_reference_model.sv - incluir antes do scoreboard
 package cordic_reference_model;
   typedef struct {
     longint signed x, y, z;
@@ -67,7 +67,7 @@ package cordic_reference_model;
     return cordic_wrap(longint'(q), width);
   endfunction
 
-  // Uma microiteracao; atualiza x/y simultaneamente.
+  // Uma microiteracao; j e o indice de deslocamento usado pela DUT.
   function automatic cordic_fixed_result_t cordic_step(
       input cordic_fixed_result_t state,
       input int j, input int fw, input int width, input bit mode = 0);
@@ -92,10 +92,15 @@ package cordic_reference_model;
       input longint signed x0, y0, z0,
       input int width, fw, iterations, input bit mode = 0);
     cordic_fixed_result_t state;
+    int i, j;
     state.x = cordic_wrap(x0, width);
     state.y = cordic_wrap(y0, width);
     state.z = cordic_wrap(z0, width);
-    for (int j = 1; j <= iterations; j++) begin
+
+    // DUT circular: indices 0..iterations-1.
+    // DUT hyperbolic: indices 1..iterations, with repeats at 4 and 13.
+    for (i = 0; i < iterations; i++) begin
+      j = mode ? i : i + 1;
       state = cordic_step(state, j, fw, width, mode);
       if (!mode && ((j == 4) || (j == 13)))
         state = cordic_step(state, j, fw, width, mode);
@@ -103,12 +108,14 @@ package cordic_reference_model;
     return state;
   endfunction
 
-  // Alcance angular idealizado das microiteracoes.
+  // Alcance angular idealizado usando os mesmos indices da DUT.
   function automatic real cordic_angle_limit(
       input int iterations, input bit mode = 0);
     real limit_angle;
+    int i, j;
     limit_angle = 0.0;
-    for (int j = 1; j <= iterations; j++) begin
+    for (i = 0; i < iterations; i++) begin
+      j = mode ? i : i + 1;
       limit_angle += mode ? cordic_atan(j) : cordic_atanh(j);
       if (!mode && ((j == 4) || (j == 13)))
         limit_angle += cordic_atanh(j);
@@ -123,6 +130,7 @@ package cordic_reference_model;
       input real x0, y0, z0, input int iterations, input bit mode = 0);
     cordic_real_result_t result;
     real ratio, angle, gain;
+    int i, j;
     result = '{default:0};
     if (mode) begin
       // Vetorizacao circular: angulo em radianos, para x0 positivo.
@@ -139,7 +147,8 @@ package cordic_reference_model;
         (angle < -cordic_angle_limit(iterations, mode)))
       return result;
     gain = 1.0;
-    for (int j = 1; j <= iterations; j++) begin
+    for (i = 0; i < iterations; i++) begin
+      j = mode ? i : i + 1;
       if (mode)
         gain *= $sqrt(1.0 + (2.0 ** (-2*j)));
       else begin
