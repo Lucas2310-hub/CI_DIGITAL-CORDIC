@@ -1,0 +1,17 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-64bit
+-v200x
+-v93
+-uvm
+/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+/prj/ci/workarea/aluno15/projetos/cordic_param/backend/synthesis/deliverables/hiperbolic_cordic_param.v
+-sv
+-f
+/prj/ci/workarea/aluno15/projetos/cordic_param/backend/synthesis/scripts/files.f
+-access
++rwc
+-input
+/prj/ci/workarea/aluno15/projetos/cordic_param/backend/synthesis/scripts/restore.tcl

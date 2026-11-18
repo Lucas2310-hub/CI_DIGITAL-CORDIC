@@ -1,0 +1,20 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param.v
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/hiperbolic_cordic_param_if.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/hiperbolic_cordic_param_tb.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_agent_config.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_item.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_sequencer.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_sequence.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_driver.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_monitor.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_fifo.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_reference_model.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_scoreboard.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_agent.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_env.sv
+/prj/ci/workarea/aluno16/projetos/cordic_param/frontend/uvm_pos_sintese/cordic_test.sv

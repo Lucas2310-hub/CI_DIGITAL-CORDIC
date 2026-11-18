@@ -1,0 +1,38 @@
+IMC(64): 24.09-s001: (c) Copyright 1995-2024 Cadence Design Systems Inc - Simulator version: 23.09-s013 - Coverage engine version: 23.09-s013
+imc: *I,RUNLD: Successfully loaded run cov_work/scope/test.
+Starting gui mode
+imc: *I,imc.tool.cov.version.diff: "There is a difference between the IMC tool version 24.09 and the coverage version 23.09-s013"
+Adding review to toggle 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/RST_OP'
+Adding recursive exclude uncovered to toggle 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/Y_INT'
+Adding recursive exclude uncovered to toggle 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/X_INT'
+Adding recursive exclude uncovered to toggle 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/Z'
+Adding recursive exclude uncovered to block 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/1'
+Adding recursive exclude uncovered to block 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/2'
+Adding recursive exclude uncovered to block 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/3'
+Adding recursive exclude uncovered to block 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/OP_BLOCK/4'
+imc: *I,RELALL: Moving 'all' exclusion information to '/prj/ci/workarea/aluno15/projetos/cordic_param/frontend/uvm/cov_work/refine1.vRefine'.
+Adding recursive exclude covered to toggle '"worklib.hiperbolic_cordic_param(Structural)"/Z'
+Adding exclude covered to rise of toggle-bit '"worklib.hiperbolic_cordic_param(Structural)"/X_RES/31'
+Removing exclude covered from rise of toggle-bit '"worklib.hiperbolic_cordic_param(Structural)"/X_RES/31'
+Adding exclude covered to toggle-bit '"worklib.hiperbolic_cordic_param(Structural)"/X_RES/31'
+Adding recursive exclude covered to toggle '"worklib.op_block_cordic(Behavioral)"/Z'
+Adding recursive exclude covered to toggle '"worklib.op_block_cordic(Behavioral)"/X_INT'
+Adding recursive exclude covered to toggle '"worklib.op_block_cordic(Behavioral)"/Y_INT'
+Adding exclude covered to rise of toggle-bit '"worklib.op_block_cordic(Behavioral)"/X_RES/31'
+Removing exclude covered from rise of toggle-bit '"worklib.op_block_cordic(Behavioral)"/X_RES/31'
+Adding exclude covered to toggle-bit '"worklib.op_block_cordic(Behavioral)"/X_RES/31'
+Adding exclude covered to rise of toggle-bit '"worklib.op_block_cordic(Behavioral)"/Y/31'
+Removing exclude covered from rise of toggle-bit '"worklib.op_block_cordic(Behavioral)"/Y/31'
+Adding exclude covered to toggle-bit '"worklib.op_block_cordic(Behavioral)"/Y/31'
+Adding exclude covered to rise of toggle-bit '"worklib.op_block_cordic(Behavioral)"/X/31'
+Removing exclude covered from rise of toggle-bit '"worklib.op_block_cordic(Behavioral)"/X/31'
+Adding exclude covered to toggle-bit '"worklib.op_block_cordic(Behavioral)"/X/31'
+Adding recursive exclude covered to block '"worklib.op_block_cordic(Behavioral)"/1'
+Adding recursive exclude covered to block '"worklib.op_block_cordic(Behavioral)"/2'
+Adding recursive exclude covered to block '"worklib.op_block_cordic(Behavioral)"/3'
+Adding recursive exclude covered to block '"worklib.op_block_cordic(Behavioral)"/4'
+imc: *I,RELALL: Moving 'all' exclusion information to '/prj/ci/workarea/aluno15/projetos/cordic_param/frontend/uvm/cov_work/refine1.vRefine'.
+Adding recursive exclude covered to toggle '"worklib.hiperbolic_cordic(Structural)"/Z'
+Adding review to toggle '"worklib.stm_cordic(Behavioral)"/CLK'
+Adding review to metrics 'hiperbolic_cordic_param_tb/dut/PIPELINE_FALSE/STM/STATE_MACHINE/Toggle'
+imc: *I,RELALL: Moving 'all' exclusion information to '/prj/ci/workarea/aluno15/projetos/cordic_param/frontend/uvm/cov_work/refine1.vRefine'.
