@@ -1,0 +1,9 @@
+17:18:37:0917 [com.cadence.mdv.imc.Main] [main] INFO  - Binding debug tools http on port: 35087
+17:18:37:0950 [com.cadence.mdv.messaging.MDVASynchronicMessaging] [frontend-pool] ERROR - Cannot read directory cov_work/scope/test. Check if the directory has read permission, and rerun the command	   
+17:18:37:0950 [com.cadence.mdv.messaging.MDVASynchronicMessaging] [frontend-pool] ERROR - Valid model file not found for run directory cov_work/scope/test. Specify a valid run directory with correct ucm, ucd files and rerun the command.
+17:26:16:0573 [com.cadence.mdv.imc.Main] [main] INFO  - Binding debug tools http on port: 40185
+17:26:16:0606 [com.cadence.mdv.messaging.MDVASynchronicMessaging] [frontend-pool] ERROR - Cannot read directory cov_work/scope/test. Check if the directory has read permission, and rerun the command	   
+17:26:16:0606 [com.cadence.mdv.messaging.MDVASynchronicMessaging] [frontend-pool] ERROR - Valid model file not found for run directory cov_work/scope/test. Specify a valid run directory with correct ucm, ucd files and rerun the command.
+[INFO ] 2026-03-08 21:11:01 [com.cadence.mdv.imc.Main] [main] - Binding debug tools http on port: 33043
+[ERROR] 2026-03-08 21:11:01 [com.cadence.mdv.messaging.MDVASynchronicMessaging] [frontend-pool-1] - Cannot read directory 'cov_work/scope/test'. Check if the directory has read permission, and rerun the command	   
+[ERROR] 2026-03-08 21:11:01 [com.cadence.mdv.messaging.MDVASynchronicMessaging] [frontend-pool-1] - Valid model file not found for run directory cov_work/scope/test. Specify a valid run directory with correct ucm, ucd files and rerun the command.

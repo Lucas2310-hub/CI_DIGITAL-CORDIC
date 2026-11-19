@@ -1,0 +1,49 @@
+xrun(64): 26.03-s005: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun(64)	26.03-s005: Started on Nov 15, 2026 at 11:14:22 -03
+xrun
+	-64bit
+	-v200x
+	-v93
+	-uvm
+	/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+	/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param.v
+	-sv
+	-f /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/files.f
+		hiperbolic_cordic_param_if.sv
+		hiperbolic_cordic_param_tb.sv
+		cordic_agent_config.sv
+		cordic_item.sv
+		cordic_sequencer.sv
+		cordic_sequence.sv
+		cordic_driver.sv
+		cordic_monitor.sv
+		cordic_fifo.sv
+		cordic_reference_model.sv
+		cordic_scoreboard.sv
+		cordic_agent.sv
+		cordic_env.sv
+		cordic_test.sv
+		-top hiperbolic_cordic_param_tb
+	-access +rwc
+	-input /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/restore.tcl
+	+define+WIDTH=32+define+ITERATIONS=20+define+PIPELINE_MODE=0
+	+IW=4+FW=28+NUM_TRANSACTIONS=100
+
+   User defined plus("+") options:
+	+IW=4+FW=28+NUM_TRANSACTIONS=100
+
+xrun: *SE,FILEMIS: Cannot find the provided file hiperbolic_cordic_param_if.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file hiperbolic_cordic_param_tb.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_agent_config.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_item.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_sequencer.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_sequence.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_driver.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_monitor.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_fifo.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_reference_model.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_scoreboard.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_agent.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_env.sv.
+xrun: *SE,FILEMIS: Cannot find the provided file cordic_test.sv.
+TOOL:	xrun(64)	26.03-s005: Exiting on Nov 15, 2026 at 11:14:22 -03  (total: 00:00:00)

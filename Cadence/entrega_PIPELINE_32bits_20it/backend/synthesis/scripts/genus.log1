@@ -1,0 +1,42 @@
+Cadence Genus(TM) Synthesis Solution.
+Copyright 2026 Cadence Design Systems, Inc. All rights reserved worldwide.
+Cadence and the Cadence logo are registered trademarks and Genus is a trademark
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+[10:43:14.443241] Configured Lic search path (23.02-s006): 5280@192.168.2.250
+
+Version: 23.18-s043_1, built Mon Jul 13 20:16:36 PDT 2026
+Options: 
+Date:    Sat Oct 17 10:43:14 2026
+Host:    goku (x86_64 w/Linux 4.18.0-553.el8_10.x86_64) (16cores*16cpus*1physical cpu*Common KVM processor 16384KB) (263594784KB)
+PID:     1332970
+OS:      Rocky Linux 8.10 (Green Obsidian)
+
+Checking out license: Genus_SynthesisCheckout succeeded: Genus_Synthesis/EF7C1A11A2925E9A6A66
+	License file: 5280@192.168.2.250
+	License Server: 5280@192.168.2.250
+
+[10:43:14.510594] Periodic Lic check successful
+[10:43:14.510619] Feature usage summary:
+[10:43:14.510619] Genus_Synthesis
+License checkout complete (0 seconds elapsed).
+
+
+***********************************************************************************************************
+***********************************************************************************************************
+
+
+
+Finished executable startup (12 seconds elapsed).
+
+Loading tool scripts...
+Finished loading tool scripts (24 seconds elapsed).
+
+@genus:root: 1> q
+
+Lic Summary:
+[10:44:26.087659] Cdslmd servers: licserver
+[10:44:26.611953] Feature usage summary:
+[10:44:26.611954] Genus_Synthesis
+
+Normal exit.
