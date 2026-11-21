@@ -1,7 +1,11 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 
-entity hiperbolic_cordic_param_v1_axi4 is
+library work;
+use work.cordic_pkg.all;
+use work.project_config_pkg.all;
+
+entity cordic_param_v2_axi4 is
 generic (
 		-- Users to add parameters here
 		WIDTH      : integer range 12 to 32 := 32;
@@ -81,9 +85,9 @@ generic (
     		-- accept the read data and response information.
 		S_AXI_RREADY	: in std_logic
 	);
-end hiperbolic_cordic_param_v1_axi4;
+end cordic_param_v2_axi4;
 
-architecture Behavioral of hiperbolic_cordic_param_v1_axi4 is
+architecture Behavioral of cordic_param_v2_axi4 is
 	-- AXI4LITE signals
 	
 	signal axi_awaddr	: std_logic_vector(C_S_AXI_ADDR_WIDTH-1 downto 0);
@@ -136,18 +140,19 @@ architecture Behavioral of hiperbolic_cordic_param_v1_axi4 is
 	signal nxt_state:STATES := DT_WAIT;
 	signal op_sig	: std_logic;
 	
-	component HIPERBOLIC_CORDIC_param
-        Generic(
-            WIDTH      : integer range 12 to 32 := 12;
-            ITERATIONS : integer range 7 to 20 := 7;
-            PIPELINE   : boolean := FALSE
-        );
-        Port(
-            clk, reset, start : in std_logic;
-            x, y, z           : in std_logic_vector(WIDTH-1 downto 0);
-            x_res, y_res, z_res : out std_logic_vector(WIDTH-1 downto 0);
-            finished          : out std_logic
-        );
+	component cordic_param
+		Generic(
+			WIDTH: natural range SMALL_CONFIG.DATA_WIDTH to BIG_CONFIG.DATA_WIDTH := CFG.DATA_WIDTH;
+			ITERATIONS: natural range SMALL_CONFIG.ITERATIONS TO BIG_CONFIG.ITERATIONS := CFG.ITERATIONS;
+			PIPELINE: boolean := CFG.PIPELINED);
+		Port(
+		-- enter port declarations here
+			clk, reset, start: in std_logic;
+			mode: in std_logic; -- 0: hyperbolic, 1: trigonometric
+			x, y, z: in std_logic_vector(WIDTH-1 DOWNTO 0);
+			x_res, y_res, z_res: out std_logic_vector(WIDTH-1 DOWNTO 0);
+			finished : out std_logic
+		);
     end component;
 
 begin
@@ -517,7 +522,7 @@ begin
 	end generate;
 
 	sreset <= not S_AXI_ARESETN;
-    U1: HIPERBOLIC_CORDIC_param
+    U1: CORDIC_PARAM
         generic map(
             WIDTH      => WIDTH,
             ITERATIONS => ITERATIONS,
