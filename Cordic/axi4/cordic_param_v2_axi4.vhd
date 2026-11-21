@@ -139,6 +139,8 @@ architecture Behavioral of cordic_param_v2_axi4 is
 	signal act_state:STATES := DT_WAIT;
 	signal nxt_state:STATES := DT_WAIT;
 	signal op_sig	: std_logic;
+	signal cordic_mode : std_logic := '0';
+	signal finished_d  : std_logic := '0';
 	
 	component cordic_param
 		Generic(
@@ -420,6 +422,22 @@ begin
 	  end if;
 	end process;
 	
+	-- Alterna o modo após cada operação concluída: 0 (hiperbólico), 1 (trigonométrico).
+	process( S_AXI_ACLK ) is
+	begin
+	  if rising_edge(S_AXI_ACLK) then
+	    if S_AXI_ARESETN = '0' then
+	      cordic_mode <= '0';
+	      finished_d  <= '0';
+	    else
+	      finished_d <= finished;
+	      if finished = '1' and finished_d = '0' then
+	        cordic_mode <= not cordic_mode;
+	      end if;
+	    end if;
+	  end if;
+	end process;
+
 	-- Lógica de usuário
 	
 	process( S_AXI_ACLK ) is
@@ -532,6 +550,7 @@ begin
             clk      => S_AXI_ACLK,
             reset    => sreset,
             start    => start,
+            mode     => cordic_mode,
             x        => slv_reg0,
             y        => slv_reg1,
             z        => slv_reg2,
