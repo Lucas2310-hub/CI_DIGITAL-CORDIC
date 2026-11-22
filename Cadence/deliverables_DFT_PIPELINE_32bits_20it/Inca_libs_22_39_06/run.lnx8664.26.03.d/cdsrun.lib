@@ -1,0 +1,3 @@
+SOFTINCLUDE /tools/cadence/XCELIUM2603/tools/inca/files/cds.lib
+include ../../../../../../../../../../../home/aluno16/cds.lib
+define worklib ../worklib
