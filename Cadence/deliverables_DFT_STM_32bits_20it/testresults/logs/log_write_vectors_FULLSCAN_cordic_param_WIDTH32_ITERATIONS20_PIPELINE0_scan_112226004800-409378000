@@ -1,0 +1,81 @@
+Starting Command: write_vectors 
+
+INFO (TDA-005): Command Line Invocation: 
+            write_vectors -language verilog -inexperiment cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan -testmode FULLSCAN -scanformat serial -outputfilename cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v -workdir /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables  [end TDA_005]
+
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 25.12-s004_1, built Jan 28 2026 (linux26_64) [end TDA_014]
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_write_vectors_FULLSCAN_cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_112226004800-409378000 [end TDA_015]
+
+INFO (TDA-007): Job Information:
+            Date Started: Sunday Nov 22 00:48:00 2026  -03
+            Host machine is goku, x86_64 running Linux 4.18.0-553.el8_10.x86_64.
+            This job is process number 2694045.
+[end TDA_007]
+
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables
+            -TESTMODE FULLSCAN
+
+            -INEXPERIMENT cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan
+            -LOGFILE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_write_vectors_FULLSCAN_cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_112226004800-409378000
+            -outputfilename cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v
+          + -language verilog
+          + -scanformat serial
+[end TDA_009]
+INFO (TVE-001): Verilog write vectors started.   [end TVE_001] 
+INFO (TVE-103): There was no specified SCAN offset for this clock 'pin clk'.  A default clock offset of 16.000000 ns will be used.   [end TVE_103] 
+INFO (TVE-967): Temporary output files are created in /tmp directory. [end TVE_967] 
+INFO (TVE-004): Reading test section 1.1. Test section type equals scan.   [end TVE_004] 
+INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.cyclemap.   [end TVE_003] 
+INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.1.verilog.   [end TVE_003] 
+INFO (TVE-005): Created 10 total cycles, of which 4 are test cycles, 6 are scan cycles, 0 are dynamic timed cycles and 0 are dynamic cycles that are not timed.   [end TVE_005] 
+INFO (TVE-008): Created 3 total measures, of which 0 are PO measures and 3 are SO (Scan Out) measures.  [end TVE_008] 
+INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.mainsim.v.   [end TVE_003] 
+
+INFO (TVE-050):         TEST SEQUENCE COVERAGE ESTIMATE REPORT  
+    Test       | Global    | Global    | Global    | Global    | Global    | Global    | Sequence   | Overlapped | Total      | 
+    Sequence   | Static    | Static    | Static    | Dynamic   | Dynamic   | Dynamic   | Cycle      | Cycle      | Cycle      | 
+               | Total     | Delta     | Adjusted  | Total     | Delta     | Adjusted  | Count      | Count      | Count      | 
+               | Coverage  | Coverage  | Total     | Coverage  | Coverage  | Total     |            |            |            | 
+               |           |           | Coverage  |           |           | Coverage  |            |            |            | 
+     1.1.1.1.1 |  0.00     |  0.00     |  0.00     |  0.00     |  0.00     |  0.00     |          1 |          0 |          1 |
+     1.1.1.2.1 |  0.19     |  0.00     |  0.19     |  0.09     |  0.00     |  0.09     |          9 |          0 |         10 |
+  [end TVE_050] 
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =            9,612,096  bytes
+
+                      CPU Time =    0:00:00.01
+                  Elapsed Time =    0:00:00.02                    [end TDA_001]
+
+     Date Ended:  Sunday Nov 22 00:48:00 2026  -03
+
+INFO (TVE-002): Verilog write vectors has completed.   [end TVE_002] 
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TVE-001): Verilog write vectors started.    
+      1 INFO (TVE-002): Verilog write vectors has completed.    
+      3 INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.cyclemap.    
+      1 INFO (TVE-004): Reading test section 1.1. Test section type equals scan.    
+      1 INFO (TVE-005): Created 10 total cycles, of which 4 are test cycles, 6 are scan cycles, 0 are dynamic timed cycles and 0 are dynamic cycles that are not timed.    
+      1 INFO (TVE-008): Created 3 total measures, of which 0 are PO measures and 3 are SO (Scan Out) measures.   
+      1 INFO (TVE-050):         TEST SEQUENCE COVERAGE ESTIMATE REPORT  
+      1 INFO (TVE-103): There was no specified SCAN offset for this clock 'pin clk'.  A default clock offset of 16.000000 ns will be used.    
+      1 INFO (TVE-967): Temporary output files are created in /tmp directory.  
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------

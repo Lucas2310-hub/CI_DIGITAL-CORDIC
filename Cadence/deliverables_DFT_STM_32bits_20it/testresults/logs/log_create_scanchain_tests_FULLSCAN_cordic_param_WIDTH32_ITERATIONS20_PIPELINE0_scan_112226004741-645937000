@@ -1,0 +1,114 @@
+Starting Command: create_scanchain_tests 
+
+INFO (TDA-005): Command Line Invocation: 
+            create_scanchain_tests -testmode FULLSCAN -experiment cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan -workdir /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables  [end TDA_005]
+
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 25.12-s004_1, built Jan 28 2026 (linux26_64) [end TDA_014]
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_create_scanchain_tests_FULLSCAN_cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_112226004741-645937000 [end TDA_015]
+
+INFO (TDA-007): Job Information:
+            Date Started: Sunday Nov 22 00:47:41 2026  -03
+            Host machine is goku, x86_64 running Linux 4.18.0-553.el8_10.x86_64.
+            This job is process number 2694025.
+[end TDA_007]
+
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables
+            -TESTMODE FULLSCAN
+            -EXPERIMENT cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan
+
+            -LOGFILE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_create_scanchain_tests_FULLSCAN_cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_112226004741-645937000
+[end TDA_009]
+
+
+****************************************************************************************************
+Coverage Definitions:
+ #Faults  : Number of Active Faults (observable).
+ #Tested  : Number of Active Faults marked tested.
+ #Possibly: Number of Active Faults marked possibly tested
+            (good value is 0 or 1; fault value is X).
+ #Redund  : Number of Active Faults untestable due to redundancy.
+ #Untested: Number of Active Faults untested.
+ %TCov  (%Test Coverage)                      : #Tested / #Faults
+ %ATCov (%Adjusted TCov)                      : #Tested / (#Faults-#Redund)
+****************************************************************************************************
+****************************************************************************************************
+                           Testmode Statistics: FULLSCAN
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347            0            0            0        43347   0.00   0.00
+Total Dynamic                58966            0            0            0        58966   0.00   0.00
+
+                            Global Statistics
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347            0            0            0        43347   0.00   0.00
+Total Dynamic                59004            0            0            0        59004   0.00   0.00
+****************************************************************************************************
+
+*************************************************************************************************************
+INFO (TTC-110): Starting Scan Test generation                                                   [end TTC_110] 
+
+INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -  [end TDA_220] 
+INFO (TDA-220):    Sim.    Eff.  Detected    Tmode    Global     Untested                       [end TDA_220] 
+INFO (TDA-220):      1       1         81     0.19%    0.19%        43266           00:00.21    [end TDA_220] 
+INFO (TTC-110): Ending Scan Test generation                                                     [end TTC_110] 
+*************************************************************************************************************
+
+****************************************************************************************************
+                           Testmode Statistics: FULLSCAN
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347           85            0            0        43262   0.20   0.20
+Total Dynamic                58966           54            0            0        58912   0.09   0.09
+
+                            Global Statistics
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347           85            0            0        43262   0.20   0.20
+Total Dynamic                59004           54            0            0        58950   0.09   0.09
+****************************************************************************************************
+
+
+              ----Final Pattern Statistics----
+
+ Test Section Type                       # Test Sequences
+----------------------------------------------------------
+ Scan                                           1
+----------------------------------------------------------
+ Total                                          1
+
+(I) File(s) generated (bytes and name):
+
+          69632 /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultStatus.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan
+           4424 /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/TBDbin.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =            9,536,880  bytes
+
+                      CPU Time =    0:00:00.06
+                  Elapsed Time =    0:00:00.22                    [end TDA_001]
+
+     Date Ended:  Sunday Nov 22 00:47:41 2026  -03
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      3 INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -   
+      2 INFO (TTC-110): Starting Scan Test generation                                                    
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------

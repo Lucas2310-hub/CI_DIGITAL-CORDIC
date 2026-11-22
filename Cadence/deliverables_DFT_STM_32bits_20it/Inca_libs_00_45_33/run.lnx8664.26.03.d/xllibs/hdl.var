@@ -1,0 +1,3 @@
+define LIB_MAP ( $LIB_MAP \
+, ../../../../../../../../../../../../pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v => slow_vdd1v0_basicCells \
+)

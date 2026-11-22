@@ -1,0 +1,783 @@
+
+ 
+Copyright (C) 2002-2025 Cadence Design Systems Inc. All Rights Reserved. 
+Cadence and the Cadence logo are registered trademarks and Modus is a trademark 
+of Cadence Design Systems, Inc. in the United States and other countries.
+
+Type 'help legal_notices' for third party license notices. 
+Version : 25.12-s004_1, built Jan 28 2026 (linux26_64)
+Options : -f /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl
+Date    : Sun, November 22 00:45:57 2026
+Host    : goku (x86_64 Linux 4.18.0-553.el8_10.x86_64) (16*Common KVM processor 16384KB)
+OS      : Rocky Linux release 8.10 (Green Obsidian)
+#@ Processing -files option
+@modus:root:/ 1>  source /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl
+#@ Begin verbose source /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 1: set PROJECT_DIR $env(PROJECT_DIR)
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 2: set TECH_DIR $env(TECH_DIR)
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 3: set DESIGNS $env(DESIGNS)
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 4: set HDL_NAME $env(HDL_NAME)
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 10: set WIDTH         $::env(WIDTH)
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 11: set ITERATIONS    $::env(ITERATIONS)
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 12: set PIPELINE_MODE $::env(PIPELINE_MODE)
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 13: set PIPELINE_BOOL [expr {$PIPELINE_MODE ? "true" : "false"}]
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 18: source ${PROJECT_DIR}/backend/synthesis/scripts/common/path.tcl
+#@ Begin verbose source /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 5: set BACKEND_DIR ${PROJECT_DIR}/backend
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 6: set SYNT_DIR ${BACKEND_DIR}/synthesis
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 7: set SCRIPT_DIR ${SYNT_DIR}/scripts
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 8: set RPT_DIR ${SYNT_DIR}/reports
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 9: set DEV_DIR ${SYNT_DIR}/deliverables
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 10: set LAYOUT_DIR ${BACKEND_DIR}/layout
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 15: set FRONTEND_DIR ${PROJECT_DIR}/frontend
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 16: set OTHERS ""
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 17: lappend FRONTEND_DIR $OTHERS
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 22: set LIB_DIR ${TECH_DIR}/gsclib045_svt_v4.7/gsclib045/timing
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl) 25: set LEF_DIR ${TECH_DIR}/gsclib045_svt_v4.7/gsclib045/lef
+#@ End verbose source /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/common/path.tcl
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 20: set ELAB_NAME "${HDL_NAME}_WIDTH${WIDTH}_ITERATIONS${ITERATIONS}_PIPELINE${PIPELINE_MODE}"
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 22: build_model \
+  -workdir ${DEV_DIR} \
+  -designsource ${DEV_DIR}/${ELAB_NAME}.test_netlist.v \
+  -techlib ${TECH_DIR}/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v \
+  -designtop ${ELAB_NAME}
+Starting Command: build_model 
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_model_112226004557-993906000 [end TDA_015]
+
+INFO (TEI-195): Build Model - Controller starting: [end TEI_195] 
+
+
+Search Order  1:  "/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0.test_netlist.v"
+Search Order  2:  "/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v"
+
+
+Reading Verilog data from /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0.test_netlist.v
+
+Verilog Parser complete - 7 modules, 0 gates, 0 user defined primitives.
+
+
+Reading Verilog data from /pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+
+Verilog Parser complete - 489 modules, 1844 gates, 14 user defined primitives.
+
+
+
+INFO (TEI-196): Build Model - Hierarchical Model Build starting: [end TEI_196] 
+
+WARNING (TEI-110): Pin 'P01DATA' of 'cell LATCH_udp_2' has no external net connection for any usage in the design. Cell contents file: '/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v'.  [end TEI_110] 
+WARNING (TEI-110): Pin 'v' of 'cell altos_dff_r' has no external net connection for any usage in the design. Cell contents file: '/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v'.  [end TEI_110] 
+
+
+Number of blocks in the hierarchical model is: 20,705.
+
+Number of technology library cell instances in the hierarchical model is: 5,830.
+
+
+INFO (TEI-197): Build Model - Hierarchical Model Build completed. [end TEI_197] 
+
+
+
+INFO (TEI-198): Build Model - Flat Model Build starting: [end TEI_198] 
+
+ defaultTIE = X
+ defaultDFN = T
+
+
+INFO (TLM-055): Design Summary
+                --------------
+
+Hierarchical Model:                  Flattened Model:
+         20,705  Blocks                      14,754  Blocks
+         59,220  Pins                        14,754  Nodes
+         36,106  Nets
+
+Primary Inputs:                      Primary Outputs:
+        102  Input Only                        98  Output Only
+          0  Input/Output                       0  Input/Output
+        102  Total Inputs                      98  Total Outputs
+
+Tied Nets:                           Dotted Nets:
+        105  Tied to 0                          0  Two-State
+          0  Tied to 1                          0  Three-State
+          0  Tied to X                          0  Total Dotted Nets
+        105  Total Tied Nets
+
+Selected Primitive Functions:
+          0  Clock Chopper (CHOP) primitives 
+          0  RAMs
+          0  ROMs
+          0  TSDs
+          0  Resistors
+          0  Transistors
+          0  Latches
+
+
+        105  Rising  Edge Flop w/Reset Port
+        105  Total Flops
+
+      5,830  Technology Library Cell Instances
+
+[end TLM_055] 
+Optimization removed logic for 8 of 146 cells in this design.
+
+Optimization removed a total of 0 tied Latch Ports.
+Optimization removed a total of 0 non-controlling inputs.
+Optimization removed a total of 840 dangling logic nodes.
+
+
+
+INFO (TEI-199): Build Model - Flat Model Build completed.  [end TEI_199] 
+
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =          109,771,808  bytes
+
+                      CPU Time =    0:00:00.63
+                  Elapsed Time =    0:00:01.32                    [end TDA_001]
+
+
+
+INFO (TEI-200): Build Model - Controller completed. [end TEI_200] 
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TEI-195): Build Model - Controller starting:  
+      1 INFO (TEI-196): Build Model - Hierarchical Model Build starting:  
+      1 INFO (TEI-197): Build Model - Hierarchical Model Build completed.  
+      1 INFO (TEI-198): Build Model - Flat Model Build starting:  
+      1 INFO (TEI-199): Build Model - Flat Model Build completed.   
+      1 INFO (TEI-200): Build Model - Controller completed.  
+      1 INFO (TLM-055): Design Summary
+
+  WARNING Messages...
+      2 WARNING (TEI-110): Pin 'P01DATA' of 'cell LATCH_udp_2' has no external net connection for any usage in the design. Cell contents file: '/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v'.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 28: build_testmode \
+  -workdir ${DEV_DIR} \
+  -testmode FULLSCAN \
+  -assignfile ./${ELAB_NAME}.FULLSCAN.pinassign
+Starting Command: build_testmode 
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_testmode_FULLSCAN_112226004600-732562000 [end TDA_015]
+
+MODEDEFPATH set to:  /tools/cadence/MODUS251/tools.lnx86/tb/defaults/rules/modedef 
+TDRPATH set to: /tools/cadence/MODUS251/tools.lnx86/tb/defaults/rules/tdr 
+
+Modus Build Test Mode(s) beginning...
+
+   TDR NAME      =  dummy.tdr 
+
+   SCAN_TYPE     =  GSD 
+   BOUNDARY      =  NONE 
+   IN            =  PI 
+   OUT           =  PO 
+
+INFO (TTM-391): A default modeinit sequence will be generated.   [end TTM_391] 
+INFO (TTM-387): A default scanop sequence will be generated.   [end TTM_387] 
+INFO (THM-814): Testmode contains 99.68% active logic,  0.32% inactive logic and  0.00% constraint logic.   [end THM_814] 
+INFO (TTM-357): There are 1 scan chains which are controllable and observable.   [end TTM_357] 
+INFO (TTM-707): Build_testmode summary.  
+
+     ---------------------------------------------------------------------------
+    |Information for Test Mode: FULLSCAN
+    |---------------------------------------------------------------------------
+    |Scan Type                : General
+    |Decompressor             : Direct feed from Scan Ins
+    |Compressor               : Direct feed to Scan Outs
+    |Masking                  : Not Present
+    |Low Power Gating         : Not Present
+    |OPCG                     : Not Present
+    |CME Pipelines            : Not Present
+    |Non-CME Pipelines        : Not Present
+    |Resettable Pipelines     : No
+    |Percentage Active Logic  : 99.681442 %
+     ---------------------------------------------------------------------------
+
+     ---------------------------------------------------------------------------
+    |Scan Chain Information
+    |--------------------------------------------------------------------------- 
+    |Control Only Chains              : 0
+    |Observe Only Chains              : 0
+    |Control and Observe Chains       : 1
+    |Correlation Ratio                : 1.000000 (Number of Control and Observe Chains/ Number of Control Chains)
+    |Number of corrupted control bits : 0
+    |Number of corrupted observe bits : 0
+    |Longest Scan Chain               : 3
+    |Shortest Scan Chain              : 3
+    |Percentage Floating Latches      : 0.971429 %
+     ---------------------------------------------------------------------------
+
+
+    ==================================================================================================== 
+   |=============================== BUILD  TESTMODE  SUMMARY ===========================================|
+   |====================================================================================================|
+   |        FUNCTIONALITY         | HIGHEST SEVERITY  | ASSOCIATED NON-INFO MESSAGE IDs                 |
+   |------------------------------|-------------------|-------------------------------------------------|
+   |Mode Initialization Sequence  |INFO               |                                                 |
+   |Scan Chains                   |INFO               |                                                 |
+    ==================================================================================================== 
+
+[end TTM_707] 
+
+There are no PPIs for Test Mode:  FULLSCAN
+
+Information for Test Mode:  FULLSCAN
+-------------------------
+
+         Scan Type = GSD
+
+
+ Latch Summary for Test Mode:  FULLSCAN
+ Latch Type                #Active   #Inactive       Total
+ ---------------------   ---------   ---------   ---------
+ Test Constraint (TC)            0           0           0 
+ Scan Enable     (SE)            0           0           0 
+ Fixed Value     (FV)            0           0           0 
+ Floating                      204           0         204 
+ Finite State    (FSM)           0           0           0 
+
+INFO (TTM-800): build_testmode has created mode FULLSCAN. [end TTM_800] 
+
+Test Function Pin Information for Test Mode:  FULLSCAN
+-------------------------------------------
+
+          2  SC    (System  Clock)             Pins
+          0  PC    (P Shift Clock)             Pins
+          1  EC    (E Shift Clock)             Pins
+
+          0  OSC   (Oscillator)                Pins
+
+          0  TI    (Test Inhibit)              Pins
+          1  SE    (Scan Enable)               Pins
+          0  CI    (Clock Isolation)           Pins
+          0  OI    (Output Inhibit)            Pins
+
+          1  SI    (Scan Input)                Pins
+          1  SO    (Scan Output)               Pins
+
+  Pin Index    Type Test Function                         Pin Name / Net Name
+  ---------    ---- ----------------------------------    -------------------
+          3      PI  -SC                                  reset / reset
+          1      PI  -EC  -SC                             clk / clk
+          0      PI  +SE                                  SE / SE
+          4      PI   SI                                  scan_in / scan_in
+        103      PO   SO                                  scan_out / scan_out
+
+
+               Total Memory =           19,806,864  bytes
+
+            Cumulative Time in hours:minutes:seconds:
+                   CPU Time =   0:00:00.12
+               Elapsed Time =   0:00:00.27
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (THM-814): Testmode contains 99.68% active logic,  0.32% inactive logic and  0.00% constraint logic.    
+      1 INFO (TTM-357): There are 1 scan chains which are controllable and observable.    
+      1 INFO (TTM-387): A default scanop sequence will be generated.    
+      1 INFO (TTM-391): A default modeinit sequence will be generated.    
+      1 INFO (TTM-707): Build_testmode summary.  
+      1 INFO (TTM-800): build_testmode has created mode FULLSCAN.  
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 33: verify_test_structures -workdir ${DEV_DIR} -testmode FULLSCAN
+Starting Command: verify_test_structures 
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_verify_test_structures_FULLSCAN_112226004602-160420000 [end TDA_015]
+
+INFO (TSV-900): verify_test_structures processing has started Sun Nov 22 00:46:02 2026    [end TSV_900] 
+------------------- verify_test_structures Process Preview ---------------------
+  apply constraints ...................................... constraints=yes    
+  Print 1 message per source of clock race ............... limitcisource=yes  
+  Print 1 Message per capture of clock race .............. limitcicapture=yes 
+  Check for mutually exclusive gating logic (MEG) ........ megraces=yes       
+  Use raise message severity attributes if they exist .... raisemsgsev=no    
+  Reporting options ...................................... report[option]=yes/no 
+    Process Preview ......................................   preview=yes     
+    Circuit Statistics ...................................   circuit=yes      
+    Message Summary ......................................   summary=yes      
+    Specific Messages ....................................   specific=yes     
+    Tests Status .........................................   status=no       
+    Output File Names and Size ...........................   filestats=yes    
+    Display messages for cloaked objects .................   cloakedobj=no   
+  Re-run verify_test_structures test(s) ................... reruntests=no     
+  Use message suppression attributes if they exist ....... suppressmsg=no    
+  Test selected .......................................... test[option]=yes/no 
+    Analyze test clock control of memory elements ........   testclockusage=yes 
+    Analyze three-state drivers for contention ...........   tsdcontention=yes 
+    Analyze feedback loops and keeper devices ............   feedback=yes 
+    Analyze clock choppers ...............................   clockchopper=yes 
+    Analyze flip-flop and latch scan characteristics .....   latchusage=yes 
+    Analyze explicit fixed value latches .................   explicitfvlatch=yes 
+    Analyze potential clock signal races .................   clocksignalraces=yes 
+    Analyze internal scan chains .........................   internalscanchains=yes 
+
+--------------------Circuit Statistics--------------------
+
+INFO (TLM-055): Design Summary
+                --------------
+
+Hierarchical Model:                  Flattened Model:
+         20,705  Blocks                      14,754  Blocks
+         59,220  Pins                        14,754  Nodes
+         36,106  Nets
+
+Primary Inputs:                      Primary Outputs:
+        102  Input Only                        98  Output Only
+          0  Input/Output                       0  Input/Output
+        102  Total Inputs                      98  Total Outputs
+
+Tied Nets:                           Dotted Nets:
+        105  Tied to 0                          0  Two-State
+          0  Tied to 1                          0  Three-State
+          0  Tied to X                          0  Total Dotted Nets
+        105  Total Tied Nets
+
+Selected Primitive Functions:
+          0  Clock Chopper (CHOP) primitives 
+          0  RAMs
+          0  ROMs
+          0  TSDs
+          0  Resistors
+          0  Transistors
+          0  Latches
+
+
+        105  Rising  Edge Flop w/Reset Port
+        105  Total Flops
+
+      5,830  Technology Library Cell Instances
+
+[end TLM_055] 
+
+Test Function Pin Information for Test Mode:  FULLSCAN
+-------------------------------------------
+
+          2  SC    (System  Clock)             Pins
+          0  PC    (P Shift Clock)             Pins
+          1  EC    (E Shift Clock)             Pins
+
+          0  OSC   (Oscillator)                Pins
+
+          0  TI    (Test Inhibit)              Pins
+          1  SE    (Scan Enable)               Pins
+          0  CI    (Clock Isolation)           Pins
+          0  OI    (Output Inhibit)            Pins
+
+          1  SI    (Scan Input)                Pins
+          1  SO    (Scan Output)               Pins
+
+  Pin Index    Type Test Function                         Pin Name / Net Name
+  ---------    ---- ----------------------------------    -------------------
+          3      PI  -SC                                  reset / reset
+          1      PI  -EC  -SC                             clk / clk
+          0      PI  +SE                                  SE / SE
+          4      PI   SI                                  scan_in / scan_in
+        103      PO   SO                                  scan_out / scan_out
+
+  
+   Analyze test clocks' control of memory elements    
+
+Analyze test clocks' control of memory elements process has completed.
+                             CPU time =  0:00:00.00  Elapsed time =  0:00:00.00
+  
+   Analyze three-state drivers for contention 
+
+Analyze three-state drivers for contention process has completed.
+                             CPU time =  0:00:00.00  Elapsed time =  0:00:00.00
+  
+   Analyze feedback loops and keeper devices          
+
+Analyze feedback loops and keeper devices process has completed.
+                             CPU time =  0:00:00.00  Elapsed time =  0:00:00.00
+  
+   Analyze clock choppers                             
+
+Analyze clock choppers process has completed.
+                             CPU time =  0:00:00.00  Elapsed time =  0:00:00.00
+  
+   Analyze flip-flop and latch scan characteristics   
+INFO (TSV-068): The length of the longest scan chain is 3 bit positions, which is 100% of the average scan chain length 3 (based on 3 total scan chain bits and 1 valid scan chains).   [end TSV_068] 
+INFO (TSV-378): Scan chain beginning at 'pin scan_in' and ending at 'pin scan_out' is controllable and observable. The length of the scan chain is 3 bit positions.   [end TSV_378] 
+INFO (TSV-567): There are 1 controllable scan chains fed by Scan In (SI) primary inputs.   [end TSV_567] 
+INFO (TSV-568): There are 1 observable scan chains feeding to Scan Out (SO) primary outputs.   [end TSV_568] 
+INFO (TSV-569): There are 0 controllable scan chains fed by on-product Pattern Generator(s).   [end TSV_569] 
+INFO (TSV-570): There are 0 observable scan chains feeding to on-product Multiple-Input Signature Register (MISRs).   [end TSV_570] 
+INFO (TSV-383): There are 204 floating latches.   [end TSV_383] 
+
+Analyze flip-flop and latch scan characteristics process has completed.
+                             CPU time =  0:00:00.01  Elapsed time =  0:00:00.00
+  
+   Analyze explicit fixed value latches 
+
+Analyze explicit fixed value latches process has completed.
+                             CPU time =  0:00:00.00  Elapsed time =  0:00:00.00
+  
+   Analyze potential clock signal races               
+   Check for mutually exclusive gating logic (MEG)    
+
+Analyze potential clock signal races process has completed.
+                             CPU time =  0:00:00.00  Elapsed time =  0:00:00.01
+  
+   Analyze internal scan chains 
+
+Analyze channel inputs for validity process has completed.
+                             CPU time =  0:00:00.00  Elapsed time =  0:00:00.00
+
+--------------------File Information----------------------
+          57344 /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/TSVmessageFile.FULLSCAN 
+
+INFO (TSV-908): verify_test_structures processing complete.   [end TSV_908] 
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =           10,203,936  bytes
+
+                      CPU Time =    0:00:00.02
+                  Elapsed Time =    0:00:00.18                    [end TDA_001]
+
+     Date Ended:  Sunday Nov 22 00:46:02 2026  -03
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TLM-055): Design Summary
+      1 INFO (TSV-068): The length of the longest scan chain is 3 bit positions, which is 100% of the average scan chain length 3 (based on 3 total scan chain bits and 1 valid scan chains).    
+      1 INFO (TSV-378): Scan chain beginning at 'pin scan_in' and ending at 'pin scan_out' is controllable and observable. The length of the scan chain is 3 bit positions.    
+      1 INFO (TSV-383): There are 204 floating latches.    
+      1 INFO (TSV-567): There are 1 controllable scan chains fed by Scan In (SI) primary inputs.    
+      1 INFO (TSV-568): There are 1 observable scan chains feeding to Scan Out (SO) primary outputs.    
+      1 INFO (TSV-569): There are 0 controllable scan chains fed by on-product Pattern Generator(s).    
+      1 INFO (TSV-570): There are 0 observable scan chains feeding to on-product Multiple-Input Signature Register (MISRs).    
+      1 INFO (TSV-900): verify_test_structures processing has started Sun Nov 22 00:46:02 2026     
+      1 INFO (TSV-908): verify_test_structures processing complete.    
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 34: report_test_structures -workdir ${DEV_DIR} -testmode FULLSCAN > ${RPT_DIR}/${HDL_NAME}_test_struct.rpt
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 35: build_faultmodel -workdir ${DEV_DIR} -fullfault yes
+INFO (TUI-772): The command 'build_faultmodel' will release the currently acquired resources. [end TUI_772] 
+
+Starting Command: build_faultmodel 
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_faultmodel_112226004603-686790000 [end TDA_015]
+
+INFO (TFM-099): Build Fault Model started.  [end TFM_099] 
+INFO (TLM-190): PFLT/TFLT attribute for LATCH instance udp_latch of cell altos_dff_r_err is IGNORED. PFLT/TFLT overrides not supported for LATCH instances.  [end TLM_190] 
+INFO (TFM-102): Creating faultModel file /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultModel.  [end TFM_102] 
+
+Global Ignored Static Fault Count               202
+Global Ignored Dynamic Fault Count              280
+
+
+                            Global Statistics
+
+                    ATCov  ----------------------- Global Faults --------------------------
+                   Global        Total       Tested     Possibly    Redundant     Untested
+
+Total Static         0.00        43347            0            0            0        43347
+Collapsed Static     0.00        25301            0            0            0        25301
+PI Static            0.00          204            0            0            0          204
+PO Static            0.00          196            0            0            0          196
+
+Total Dynamic        0.00        59004            0            0            0        59004
+Collapsed Dynamic    0.00        40958            0            0            0        40958
+PI Dynamic           0.00          204            0            0            0          204
+PO Dynamic           0.00          196            0            0            0          196
+
+Parametric        
+
+IDDq                 0.00        43347            0                                  43347
+
+
+
+INFO (TFM-103): Creating faultStatus file /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultStatus.  [end TFM_103] 
+
+                           Testmode Statistics: FULLSCAN
+
+                 ---- ATCov ---- ------------------------ Testmode Faults ----------------------- ------------------------- Global Faults ------------------------
+                 Testmode Global        Total       Tested     Possibly    Redundant     Untested        Total       Tested     Possibly    Redundant     Untested
+
+Total Static         0.00   0.00        43347            0            0            0        43347        43347            0            0            0        43347
+Collapsed Static     0.00   0.00        25301            0            0            0        25301        25301            0            0            0        25301
+PI Static            0.00   0.00          204            0            0            0          204          204            0            0            0          204
+PO Static            0.00   0.00          196            0            0            0          196          196            0            0            0          196
+
+Total Dynamic        0.00   0.00        58966            0            0            0        58966        59004            0            0            0        59004
+Collapsed Dynamic    0.00   0.00        40934            0            0            0        40934        40958            0            0            0        40958
+PI Dynamic           0.00   0.00          200            0            0            0          200          204            0            0            0          204
+PO Dynamic           0.00   0.00          196            0            0            0          196          196            0            0            0          196
+
+Parametric        
+
+IDDq                 0.00   0.00        43347            0                                  43347        43347            0                                  43347
+
+Path                 0.00   0.00            0            0                                      0            0            0                                      0
+
+
+
+INFO (TFM-704): Maximum Global Test Coverage Statistics: 
+
+                  %Active      #Faults      #Active    #Inactive
+Total Static       100.00        43347        43347            0
+Collapsed Static   100.00        25301        25301            0
+PI Static          100.00          204          204            0
+PO Static          100.00          196          196            0
+
+Total Dynamic       99.94        59004        58966           38
+Collapsed Dynamic   99.94        40958        40934           24
+PI Dynamic          98.04          204          200            4
+PO Dynamic         100.00          196          196            0
+
+Parametric        
+
+There are 1 test mode(s) defined:
+      FULLSCAN
+
+[end TFM_704]
+INFO (TFM-109): Build Fault Model has completed with highest level severity message of INFO.  [end TFM_109] 
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =           16,908,672  bytes
+
+                      CPU Time =    0:00:00.04
+                  Elapsed Time =    0:00:00.06                    [end TDA_001]
+
+     Date Ended:  Sunday Nov 22 00:46:03 2026  -03
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TFM-099): Build Fault Model started.   
+      1 INFO (TFM-102): Creating faultModel file /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultModel.   
+      1 INFO (TFM-103): Creating faultStatus file /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultStatus.   
+      1 INFO (TFM-109): Build Fault Model has completed with highest level severity message of INFO.   
+      1 INFO (TFM-704): Maximum Global Test Coverage Statistics: 
+      1 INFO (TLM-190): PFLT/TFLT attribute for LATCH instance udp_latch of cell altos_dff_r_err is IGNORED. PFLT/TFLT overrides not supported for LATCH instances.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+@file(/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl) 36: create_scanchain_tests -workdir ${DEV_DIR}
+INFO (TUI-772): The command 'create_scanchain_tests' will release the currently acquired resources. [end TUI_772] 
+
+Starting Command: create_scanchain_tests 
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_create_scanchain_tests_112226004605-042713000 [end TDA_015]
+
+ERROR (TFW-901): Required option -EXPERIMENT must be specified.  [end TFW_901] 
+ERROR (TFW-901): Required option -TESTMODE must be specified.  [end TFW_901] 
+
+ERROR (TFW-926): Syntax checking detected terminating errors.  Correct the errors noted in preceding messages and rerun.  [end TFW_926] 
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  ERROR Messages...
+      2 ERROR (TFW-901): Required option -EXPERIMENT must be specified.   
+      1 ERROR (TFW-926): Syntax checking detected terminating errors.  Correct the errors noted in preceding messages and rerun.   
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+File '/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl' line 36: errors out.
+#@ End verbose source /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/scripts/modus_flow.tcl
+@modus:root:/ 2> create_scanchain_tests -workdir ${DEV_DIR} -testmode FULLSCAN -experiment ${ELAB_NAME}_scan
+Starting Command: create_scanchain_tests 
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_create_scanchain_tests_FULLSCAN_cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_112226004741-645937000 [end TDA_015]
+
+
+
+****************************************************************************************************
+Coverage Definitions:
+ #Faults  : Number of Active Faults (observable).
+ #Tested  : Number of Active Faults marked tested.
+ #Possibly: Number of Active Faults marked possibly tested
+            (good value is 0 or 1; fault value is X).
+ #Redund  : Number of Active Faults untestable due to redundancy.
+ #Untested: Number of Active Faults untested.
+ %TCov  (%Test Coverage)                      : #Tested / #Faults
+ %ATCov (%Adjusted TCov)                      : #Tested / (#Faults-#Redund)
+****************************************************************************************************
+****************************************************************************************************
+                           Testmode Statistics: FULLSCAN
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347            0            0            0        43347   0.00   0.00
+Total Dynamic                58966            0            0            0        58966   0.00   0.00
+
+                            Global Statistics
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347            0            0            0        43347   0.00   0.00
+Total Dynamic                59004            0            0            0        59004   0.00   0.00
+****************************************************************************************************
+
+*************************************************************************************************************
+INFO (TTC-110): Starting Scan Test generation                                                   [end TTC_110] 
+
+INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -  [end TDA_220] 
+INFO (TDA-220):    Sim.    Eff.  Detected    Tmode    Global     Untested                       [end TDA_220] 
+INFO (TDA-220):      1       1         81     0.19%    0.19%        43266           00:00.21    [end TDA_220] 
+INFO (TTC-110): Ending Scan Test generation                                                     [end TTC_110] 
+*************************************************************************************************************
+
+****************************************************************************************************
+                           Testmode Statistics: FULLSCAN
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347           85            0            0        43262   0.20   0.20
+Total Dynamic                58966           54            0            0        58912   0.09   0.09
+
+                            Global Statistics
+
+                           #Faults      #Tested    #Possibly      #Redund    #Untested  %TCov %ATCov
+Total Static                 43347           85            0            0        43262   0.20   0.20
+Total Dynamic                59004           54            0            0        58950   0.09   0.09
+****************************************************************************************************
+
+
+              ----Final Pattern Statistics----
+
+ Test Section Type                       # Test Sequences
+----------------------------------------------------------
+ Scan                                           1
+----------------------------------------------------------
+ Total                                          1
+
+(I) File(s) generated (bytes and name):
+
+          69632 /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultStatus.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan
+           4424 /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/TBDbin.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =            9,536,880  bytes
+
+                      CPU Time =    0:00:00.06
+                  Elapsed Time =    0:00:00.22                    [end TDA_001]
+
+     Date Ended:  Sunday Nov 22 00:47:41 2026  -03
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      3 INFO (TDA-220):   --- Tests ---   Faults     ---- ATCov ----   -- Faults --   - Elapsed Time -   
+      2 INFO (TTC-110): Starting Scan Test generation                                                    
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+0
+ ==> write_vectors  -workdir ${DEV_DIR}  -testmode FULLSCAN  -inexperiment ${ELAB_NAME}_scan  -language verilog  -scanformat serial  -outputfilename ${ELAB_NAME}_scan_vectors.v
+Starting Command: write_vectors 
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_write_vectors_FULLSCAN_cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_112226004800-409378000 [end TDA_015]
+
+INFO (TVE-001): Verilog write vectors started.   [end TVE_001] 
+INFO (TVE-103): There was no specified SCAN offset for this clock 'pin clk'.  A default clock offset of 16.000000 ns will be used.   [end TVE_103] 
+INFO (TVE-967): Temporary output files are created in /tmp directory. [end TVE_967] 
+INFO (TVE-004): Reading test section 1.1. Test section type equals scan.   [end TVE_004] 
+INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.cyclemap.   [end TVE_003] 
+INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.1.verilog.   [end TVE_003] 
+INFO (TVE-005): Created 10 total cycles, of which 4 are test cycles, 6 are scan cycles, 0 are dynamic timed cycles and 0 are dynamic cycles that are not timed.   [end TVE_005] 
+INFO (TVE-008): Created 3 total measures, of which 0 are PO measures and 3 are SO (Scan Out) measures.  [end TVE_008] 
+INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.mainsim.v.   [end TVE_003] 
+
+INFO (TVE-050):         TEST SEQUENCE COVERAGE ESTIMATE REPORT  
+    Test       | Global    | Global    | Global    | Global    | Global    | Global    | Sequence   | Overlapped | Total      | 
+    Sequence   | Static    | Static    | Static    | Dynamic   | Dynamic   | Dynamic   | Cycle      | Cycle      | Cycle      | 
+               | Total     | Delta     | Adjusted  | Total     | Delta     | Adjusted  | Count      | Count      | Count      | 
+               | Coverage  | Coverage  | Total     | Coverage  | Coverage  | Total     |            |            |            | 
+               |           |           | Coverage  |           |           | Coverage  |            |            |            | 
+     1.1.1.1.1 |  0.00     |  0.00     |  0.00     |  0.00     |  0.00     |  0.00     |          1 |          0 |          1 |
+     1.1.1.2.1 |  0.19     |  0.00     |  0.19     |  0.09     |  0.00     |  0.09     |          9 |          0 |         10 |
+  [end TVE_050] 
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =            9,612,096  bytes
+
+                      CPU Time =    0:00:00.01
+                  Elapsed Time =    0:00:00.02                    [end TDA_001]
+
+     Date Ended:  Sunday Nov 22 00:48:00 2026  -03
+
+INFO (TVE-002): Verilog write vectors has completed.   [end TVE_002] 
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TVE-001): Verilog write vectors started.    
+      1 INFO (TVE-002): Verilog write vectors has completed.    
+      3 INFO (TVE-003): Verilog write vectors output file will be: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/verilog/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_scan_vectors.v.cyclemap.    
+      1 INFO (TVE-004): Reading test section 1.1. Test section type equals scan.    
+      1 INFO (TVE-005): Created 10 total cycles, of which 4 are test cycles, 6 are scan cycles, 0 are dynamic timed cycles and 0 are dynamic cycles that are not timed.    
+      1 INFO (TVE-008): Created 3 total measures, of which 0 are PO measures and 3 are SO (Scan Out) measures.   
+      1 INFO (TVE-050):         TEST SEQUENCE COVERAGE ESTIMATE REPORT  
+      1 INFO (TVE-103): There was no specified SCAN offset for this clock 'pin clk'.  A default clock offset of 16.000000 ns will be used.    
+      1 INFO (TVE-967): Temporary output files are created in /tmp directory.  
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------
+0
+@modus:root:/ 4> exit

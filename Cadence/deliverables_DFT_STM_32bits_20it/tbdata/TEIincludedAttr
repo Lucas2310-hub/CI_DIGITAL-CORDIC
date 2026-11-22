@@ -1,0 +1,10 @@
+FAULTS                                                           00000004
+LTYPE                                                            00000002
+PFLT                                                             00000016
+SOURCE_BUSLIST                                                   00000007
+SOURCE_PORTLIST                                                  00000155
+SUPPRESS_MSG                                                     00000002
+TB_METAPRIMITIVE                                                 00000001
+TB_SYMBOL                                                        00000001
+TFLT                                                             00000016
+ZDLY                                                             00000002

@@ -1,0 +1,36 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
++TESTFILE1=/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/testresults/verilog/VER.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_atpg.data.scan.ex1.ts1.verilog
++TESTFILE2=/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/testresults/verilog/VER.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_atpg.data.logic.ex1.ts2.verilog
++HEARTBEAT
++FAILSET
++access+rwc
++xmstatus
++xm64bit
++xmtimescale+1ns/1ps
++xmoverride_timescale
++xmseq_udp_delay+2ps
++libext+.v+.V+.z+.Z+.gz
++xmlibdirname+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33
+-amsdlibdir
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/AMSD
+-STATUS
+-MESSAGES
++EMGRLOG
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/ncverilog_FULLSCAN.log
+-XLSTIME
+1795319701
+-XLKEEP
+-XLMODE
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/run.lnx8664.26.03.d
+-RUNMODE
+-CDSLIB
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/run.lnx8664.26.03.d/cds.lib
+-HDLVAR
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/run.lnx8664.26.03.d/hdl.var
+-XLNAME
+xrun
+-XLVERSION
+"TOOL:	xrun(64)	26.03-s005"

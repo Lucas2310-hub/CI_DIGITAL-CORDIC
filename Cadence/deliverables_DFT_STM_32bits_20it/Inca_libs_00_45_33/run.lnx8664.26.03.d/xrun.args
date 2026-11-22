@@ -1,0 +1,22 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
++access+rwc
++xmstatus
++xm64bit
++TESTFILE1=/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/testresults/verilog/VER.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_atpg.data.scan.ex1.ts1.verilog
++TESTFILE2=/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/testresults/verilog/VER.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_atpg.data.logic.ex1.ts2.verilog
++HEARTBEAT
++FAILSET
++xmtimescale+1ns/1ps
++xmoverride_timescale
++xmseq_udp_delay+2ps
++libext+.v+.V+.z+.Z+.gz
++xmlibdirname+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33
+-l
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/ncverilog_FULLSCAN.log
+-v
+/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0.test_netlist.v
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/testresults/verilog/VER.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_atpg.mainsim.v

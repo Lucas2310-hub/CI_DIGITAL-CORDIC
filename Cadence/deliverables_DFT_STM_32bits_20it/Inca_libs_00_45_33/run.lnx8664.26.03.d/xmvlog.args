@@ -1,0 +1,36 @@
+//
+// File created by:  xrun
+// Do not modify this file
+//
+-XLMODE
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/run.lnx8664.26.03.d
+-RUNMODE
+-amsdlibdir
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/AMSD
+-STATUS
+-LIBEXT
+.v
+-LIBEXT
+.V
+-LIBEXT
+.z
+-LIBEXT
+.Z
+-LIBEXT
+.gz
+-XMLIBDIRNAME
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33
+-VFILE
+/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/cordic_param_WIDTH32_ITERATIONS20_PIPELINE0.test_netlist.v
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/testresults/verilog/VER.FULLSCAN.cordic_param_WIDTH32_ITERATIONS20_PIPELINE0_atpg.mainsim.v
+-CDSLIB
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/run.lnx8664.26.03.d/cdsrun.lib
+-HDLVAR
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/run.lnx8664.26.03.d/hdlrun.var
+-no_analogsolver
+-MESSAGES
+-UPDATE
+-XLLIBSTORE
+/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/atpg_sim/Inca_libs_00_45_33/run.lnx8664.26.03.d/xllibs
+-ALLOWUNBOUND
