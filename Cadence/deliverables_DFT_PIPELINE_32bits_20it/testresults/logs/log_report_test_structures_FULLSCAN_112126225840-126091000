@@ -1,0 +1,124 @@
+Starting Command: report_test_structures 
+
+INFO (TDA-005): Command Line Invocation: 
+            report_test_structures -testmode FULLSCAN -workdir /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables  [end TDA_005]
+
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 25.12-s004_1, built Jan 28 2026 (linux26_64) [end TDA_014]
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_report_test_structures_FULLSCAN_112126225840-126091000 [end TDA_015]
+
+INFO (TDA-007): Job Information:
+            Date Started: Saturday Nov 21 22:58:40 2026  -03
+            Host machine is goku, x86_64 running Linux 4.18.0-553.el8_10.x86_64.
+            This job is process number 2684414.
+[end TDA_007]
+
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables
+            -TESTMODE FULLSCAN
+
+            -LOGFILE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_report_test_structures_FULLSCAN_112126225840-126091000
+[end TDA_009]
+
+INFO (TLM-055): Design Summary
+                --------------
+
+Hierarchical Model:                  Flattened Model:
+         99,409  Blocks                      66,860  Blocks
+        285,727  Pins                        66,860  Nodes
+        172,607  Nets
+
+Primary Inputs:                      Primary Outputs:
+        102  Input Only                        98  Output Only
+          0  Input/Output                       0  Input/Output
+        102  Total Inputs                      98  Total Outputs
+
+Tied Nets:                           Dotted Nets:
+      1,959  Tied to 0                          0  Two-State
+          6  Tied to 1                          0  Three-State
+          0  Tied to X                          0  Total Dotted Nets
+      1,965  Total Tied Nets
+
+Selected Primitive Functions:
+          0  Clock Chopper (CHOP) primitives 
+          0  RAMs
+          0  ROMs
+          0  TSDs
+          0  Resistors
+          0  Transistors
+          0  Latches
+
+
+      1,956  Rising  Edge Flop w/Reset Port
+          3  Rising  Edge Flop w/Set-Dominant and Reset Port
+      1,959  Total Flops
+
+     16,828  Technology Library Cell Instances
+
+[end TLM_055] 
+
+Information for Test Mode:  FULLSCAN
+-------------------------
+
+         Scan Type = GSD
+
+
+
+
+Control/Observe Chain Information for Test Mode:  FULLSCAN
+-----------------------------------------------
+
+     1 Control Chains (0 Control Only)
+     1 Observe Chains (0 Observe Only)
+     1 Chains are Control and Observe
+
+  Longest Scan Chain: 1959 bits
+  Average Scan Chain Length: 1959 bits
+
+
+  Control Chain: 1
+    Fed by: Scan-In
+    Number of Control Points: 1
+      Control Point Pin Index/Name           4/port:scan_in    Pipeline Stages: 0 
+    Load Point Pin Index/Name  4/port:scan_in
+    Length: 1959
+    Scan Section: Scan_Section_Sequence
+  Observe Chain: 1
+    Number of Observe Points: 1
+      Observe Point Pin Index/Name         103/port:scan_out    Pipeline Stages: 0 
+    Unload Point Pin Index/Name  103/port:scan_out
+    Unload Point In Phase with Load Point
+    Length: 1959
+    Scan Section: Scan_Section_Sequence
+
+
+Report completed.
+
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =           17,324,464  bytes
+
+                      CPU Time =    0:00:00.00
+                  Elapsed Time =    0:00:00.01                    [end TDA_001]
+
+     Date Ended:  Saturday Nov 21 22:58:40 2026  -03
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  INFO Messages...
+      1 INFO (TLM-055): Design Summary
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------

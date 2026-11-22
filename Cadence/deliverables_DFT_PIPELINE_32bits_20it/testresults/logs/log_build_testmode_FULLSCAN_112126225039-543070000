@@ -1,0 +1,60 @@
+Starting Command: build_testmode 
+
+INFO (TDA-005): Command Line Invocation: 
+            build_testmode -assignfile ./cordic_param.FULLSCAN.pinassign -testmode FULLSCAN -workdir /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables  [end TDA_005]
+
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 25.12-s004_1, built Jan 28 2026 (linux26_64) [end TDA_014]
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_testmode_FULLSCAN_112126225039-543070000 [end TDA_015]
+
+INFO (TDA-007): Job Information:
+            Date Started: Saturday Nov 21 22:50:39 2026  -03
+            Host machine is goku, x86_64 running Linux 4.18.0-553.el8_10.x86_64.
+            This job is process number 2683279.
+[end TDA_007]
+
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables
+            -TESTMODE FULLSCAN
+
+            -ASSIGNFILE ./cordic_param.FULLSCAN.pinassign
+          * update_assign_file=
+            -LOGFILE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_testmode_FULLSCAN_112126225039-543070000
+[end TDA_009]
+MODEDEFPATH set to:  /tools/cadence/MODUS251/tools.lnx86/tb/defaults/rules/modedef 
+TDRPATH set to: /tools/cadence/MODUS251/tools.lnx86/tb/defaults/rules/tdr 
+
+Modus Build Test Mode(s) beginning...
+ERROR (TTM-003): Unable to resolve file ./cordic_param.FULLSCAN.pinassign from 'ASSIGNFILE' option.  [end TTM_003] 
+
+ERROR (TTM-801): Test mode FULLSCAN has NOT been created -
+           see preceding message(s) for details. [end TTM_801] 
+
+
+Modus Build Test Mode(s) completed. Highest severity is (ERROR).
+
+               Total Memory =              290,144  bytes
+
+            Cumulative Time in hours:minutes:seconds:
+                   CPU Time =   0:00:00.02
+               Elapsed Time =   0:00:00.04
+
+
+
+
+-------------------------------------------------------------------------------
+*                      Message Summary                                        *
+-------------------------------------------------------------------------------
+ Count  Number             First Instance of Message Text
+------- ------             ------------------------------
+
+  ERROR Messages...
+      1 ERROR (TTM-003): Unable to resolve file ./cordic_param.FULLSCAN.pinassign from 'ASSIGNFILE' option.   
+      1 ERROR (TTM-801): Test mode FULLSCAN has NOT been created -
+
+ For a detailed explanation of a message and a suggested user response execute 'msgHelp <message id>'.  For example: msgHelp TDA-009
+
+-------------------------------------------------------------------------------

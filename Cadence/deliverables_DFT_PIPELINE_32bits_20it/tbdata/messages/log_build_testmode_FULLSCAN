@@ -1,0 +1,136 @@
+
+INFO (TDA-005): Command Line Invocation: 
+            build_testmode -assignfile ./cordic_param_WIDTH32_ITERATIONS20_PIPELINE1.FULLSCAN.pinassign -testmode FULLSCAN -workdir /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables  [end TDA_005]
+
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 25.12-s004_1, built Jan 28 2026 (linux26_64) [end TDA_014]
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_testmode_FULLSCAN_112126225836-712561000 [end TDA_015]
+
+INFO (TDA-007): Job Information:
+            Date Started: Saturday Nov 21 22:58:36 2026  -03
+            Host machine is goku, x86_64 running Linux 4.18.0-553.el8_10.x86_64.
+            This job is process number 2684376.
+[end TDA_007]
+
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables
+            -TESTMODE FULLSCAN
+
+            -ASSIGNFILE ./cordic_param_WIDTH32_ITERATIONS20_PIPELINE1.FULLSCAN.pinassign
+          * update_assign_file=
+            -LOGFILE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_testmode_FULLSCAN_112126225836-712561000
+[end TDA_009]
+MODEDEFPATH set to:  /tools/cadence/MODUS251/tools.lnx86/tb/defaults/rules/modedef 
+TDRPATH set to: /tools/cadence/MODUS251/tools.lnx86/tb/defaults/rules/tdr 
+
+Modus Build Test Mode(s) beginning...
+
+   TDR NAME      =  dummy.tdr 
+
+   SCAN_TYPE     =  GSD 
+   BOUNDARY      =  NONE 
+   IN            =  PI 
+   OUT           =  PO 
+
+INFO (TTM-391): A default modeinit sequence will be generated.   [end TTM_391] 
+INFO (TTM-387): A default scanop sequence will be generated.   [end TTM_387] 
+INFO (THM-814): Testmode contains 99.99% active logic,  0.01% inactive logic and  0.00% constraint logic.   [end THM_814] 
+INFO (TTM-357): There are 1 scan chains which are controllable and observable.   [end TTM_357] 
+INFO (TTM-707): Build_testmode summary.  
+
+     ---------------------------------------------------------------------------
+    |Information for Test Mode: FULLSCAN
+    |---------------------------------------------------------------------------
+    |Scan Type                : General
+    |Decompressor             : Direct feed from Scan Ins
+    |Compressor               : Direct feed to Scan Outs
+    |Masking                  : Not Present
+    |Low Power Gating         : Not Present
+    |OPCG                     : Not Present
+    |CME Pipelines            : Not Present
+    |Non-CME Pipelines        : Not Present
+    |Resettable Pipelines     : No
+    |Percentage Active Logic  : 99.994017 %
+     ---------------------------------------------------------------------------
+
+     ---------------------------------------------------------------------------
+    |Scan Chain Information
+    |--------------------------------------------------------------------------- 
+    |Control Only Chains              : 0
+    |Observe Only Chains              : 0
+    |Control and Observe Chains       : 1
+    |Correlation Ratio                : 1.000000 (Number of Control and Observe Chains/ Number of Control Chains)
+    |Number of corrupted control bits : 0
+    |Number of corrupted observe bits : 0
+    |Longest Scan Chain               : 1959
+    |Shortest Scan Chain              : 1959
+    |Percentage Floating Latches      : 0.000000 %
+     ---------------------------------------------------------------------------
+
+
+    ==================================================================================================== 
+   |=============================== BUILD  TESTMODE  SUMMARY ===========================================|
+   |====================================================================================================|
+   |        FUNCTIONALITY         | HIGHEST SEVERITY  | ASSOCIATED NON-INFO MESSAGE IDs                 |
+   |------------------------------|-------------------|-------------------------------------------------|
+   |Mode Initialization Sequence  |INFO               |                                                 |
+   |Scan Chains                   |INFO               |                                                 |
+    ==================================================================================================== 
+
+[end TTM_707] 
+
+There are no PPIs for Test Mode:  FULLSCAN
+
+Information for Test Mode:  FULLSCAN
+-------------------------
+
+         Scan Type = GSD
+
+
+ Latch Summary for Test Mode:  FULLSCAN
+ Latch Type                #Active   #Inactive       Total
+ ---------------------   ---------   ---------   ---------
+ Test Constraint (TC)            0           0           0 
+ Scan Enable     (SE)            0           0           0 
+ Fixed Value     (FV)            0           0           0 
+ Floating                        0           0           0 
+ Finite State    (FSM)           0           0           0 
+
+INFO (TTM-800): build_testmode has created mode FULLSCAN. [end TTM_800] 
+
+Test Function Pin Information for Test Mode:  FULLSCAN
+-------------------------------------------
+
+          2  SC    (System  Clock)             Pins
+          0  PC    (P Shift Clock)             Pins
+          1  EC    (E Shift Clock)             Pins
+
+          0  OSC   (Oscillator)                Pins
+
+          0  TI    (Test Inhibit)              Pins
+          1  SE    (Scan Enable)               Pins
+          0  CI    (Clock Isolation)           Pins
+          0  OI    (Output Inhibit)            Pins
+
+          1  SI    (Scan Input)                Pins
+          1  SO    (Scan Output)               Pins
+
+  Pin Index    Type Test Function                         Pin Name / Net Name
+  ---------    ---- ----------------------------------    -------------------
+          3      PI  -SC                                  reset / reset
+          1      PI  -EC  -SC                             clk / clk
+          0      PI  +SE                                  SE / SE
+          4      PI   SI                                  scan_in / scan_in
+        103      PO   SO                                  scan_out / scan_out
+
+
+               Total Memory =           40,841,712  bytes
+
+            Cumulative Time in hours:minutes:seconds:
+                   CPU Time =   0:00:00.22
+               Elapsed Time =   0:00:00.70
+
+

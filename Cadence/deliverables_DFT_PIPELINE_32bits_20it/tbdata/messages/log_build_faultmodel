@@ -1,0 +1,109 @@
+
+INFO (TDA-005): Command Line Invocation: 
+            build_faultmodel -cellinternal yes -workdir /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables -fullfault yes  [end TDA_005]
+
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 25.12-s004_1, built Jan 28 2026 (linux26_64) [end TDA_014]
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_faultmodel_112126225840-433024000 [end TDA_015]
+
+INFO (TDA-007): Job Information:
+            Date Started: Saturday Nov 21 22:58:40 2026  -03
+            Host machine is goku, x86_64 running Linux 4.18.0-553.el8_10.x86_64.
+            This job is process number 2684426.
+[end TDA_007]
+
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables
+
+            -cellinternal yes
+            -LOGFILE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_faultmodel_112126225840-433024000
+[end TDA_009]
+INFO (TFM-099): Build Fault Model started.  [end TFM_099] 
+INFO (TLM-190): PFLT/TFLT attribute for LATCH instance udp_latch of cell altos_dff_sr_err is IGNORED. PFLT/TFLT overrides not supported for LATCH instances.  [end TLM_190] 
+INFO (TLM-190): PFLT/TFLT attribute for LATCH instance udp_latch of cell altos_dff_r_err is IGNORED. PFLT/TFLT overrides not supported for LATCH instances.  [end TLM_190] 
+INFO (TFM-102): Creating faultModel file /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultModel.  [end TFM_102] 
+
+Global Ignored Static Fault Count                17
+Global Ignored Dynamic Fault Count               30
+
+
+                            Global Statistics
+
+                    ATCov  ----------------------- Global Faults --------------------------
+                   Global        Total       Tested     Possibly    Redundant     Untested
+
+Total Static         0.00       171250            0            0            0       171250
+Collapsed Static     0.00       107270            0            0            0       107270
+PI Static            0.00          204            0            0            0          204
+PO Static            0.00          196            0            0            0          196
+
+Total Dynamic        0.00       216738            0            0            0       216738
+Collapsed Dynamic    0.00       152764            0            0            0       152764
+PI Dynamic           0.00          204            0            0            0          204
+PO Dynamic           0.00          196            0            0            0          196
+
+Parametric        
+
+IDDq                 0.00       171250            0                                 171250
+
+
+
+INFO (TFM-103): Creating faultStatus file /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/tbdata/faultStatus.  [end TFM_103] 
+
+                           Testmode Statistics: FULLSCAN
+
+                 ---- ATCov ---- ------------------------ Testmode Faults ----------------------- ------------------------- Global Faults ------------------------
+                 Testmode Global        Total       Tested     Possibly    Redundant     Untested        Total       Tested     Possibly    Redundant     Untested
+
+Total Static         0.00   0.00       171250            0            0            0       171250       171250            0            0            0       171250
+Collapsed Static     0.00   0.00       107270            0            0            0       107270       107270            0            0            0       107270
+PI Static            0.00   0.00          204            0            0            0          204          204            0            0            0          204
+PO Static            0.00   0.00          196            0            0            0          196          196            0            0            0          196
+
+Total Dynamic        0.00   0.00       197140            0            0            0       197140       216738            0            0            0       216738
+Collapsed Dynamic    0.00   0.00       141002            0            0            0       141002       152764            0            0            0       152764
+PI Dynamic           0.00   0.00          200            0            0            0          200          204            0            0            0          204
+PO Dynamic           0.00   0.00          196            0            0            0          196          196            0            0            0          196
+
+Parametric        
+
+IDDq                 0.00   0.00       171250            0                                 171250       171250            0                                 171250
+
+Path                 0.00   0.00            0            0                                      0            0            0                                      0
+
+
+
+INFO (TFM-704): Maximum Global Test Coverage Statistics: 
+
+                  %Active      #Faults      #Active    #Inactive
+Total Static       100.00       171250       171250            0
+Collapsed Static   100.00       107270       107270            0
+PI Static          100.00          204          204            0
+PO Static          100.00          196          196            0
+
+Total Dynamic       90.96       216738       197140        19598
+Collapsed Dynamic   92.30       152764       141002        11762
+PI Dynamic          98.04          204          200            4
+PO Dynamic         100.00          196          196            0
+
+Parametric        
+
+There are 1 test mode(s) defined:
+      FULLSCAN
+
+[end TFM_704]
+INFO (TFM-109): Build Fault Model has completed with highest level severity message of INFO.  [end TFM_109] 
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =           54,201,008  bytes
+
+                      CPU Time =    0:00:00.16
+                  Elapsed Time =    0:00:00.23                    [end TDA_001]
+
+     Date Ended:  Saturday Nov 21 22:58:40 2026  -03
+
+

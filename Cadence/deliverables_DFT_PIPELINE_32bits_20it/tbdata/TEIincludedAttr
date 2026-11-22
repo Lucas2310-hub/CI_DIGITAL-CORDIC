@@ -1,0 +1,11 @@
+ET_239                                                           00000002
+FAULTS                                                           00000010
+LTYPE                                                            00000004
+PFLT                                                             00000038
+SOURCE_BUSLIST                                                   00000002
+SOURCE_PORTLIST                                                  00000155
+SUPPRESS_MSG                                                     00000005
+TB_METAPRIMITIVE                                                 00000002
+TB_SYMBOL                                                        00000002
+TFLT                                                             00000038
+ZDLY                                                             00000004

@@ -1,0 +1,125 @@
+
+INFO (TDA-005): Command Line Invocation: 
+            build_model -designtop cordic_param_WIDTH32_ITERATIONS20_PIPELINE1 -workdir /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables -designsource /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param_WIDTH32_ITERATIONS20_PIPELINE1.test_netlist.v -techlib /pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v  [end TDA_005]
+
+INFO (TDA-014): Cadence(R) Modus(TM) DFT Software Solution, Version 25.12-s004_1, built Jan 28 2026 (linux26_64) [end TDA_014]
+
+INFO (TDA-015): Log File: /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_model_112126225833-796568000 [end TDA_015]
+
+INFO (TDA-007): Job Information:
+            Date Started: Saturday Nov 21 22:58:33 2026  -03
+            Host machine is goku, x86_64 running Linux 4.18.0-553.el8_10.x86_64.
+            This job is process number 2684333.
+[end TDA_007]
+
+INFO (TDA-009): Options/Values information.
+            (options marked with '*' have program generated values,
+             options marked with '+' were specified to default.)
+
+            -WORKDIR /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables
+
+            -designtop cordic_param_WIDTH32_ITERATIONS20_PIPELINE1
+            -TECHLIB /pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+            -LOGFILE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/testresults/logs/log_build_model_112126225833-796568000
+            -DESIGNSOURCE /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param_WIDTH32_ITERATIONS20_PIPELINE1.test_netlist.v
+[end TDA_009]
+INFO (TEI-195): Build Model - Controller starting: [end TEI_195] 
+
+
+Search Order  1:  "/prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param_WIDTH32_ITERATIONS20_PIPELINE1.test_netlist.v"
+Search Order  2:  "/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v"
+
+
+Reading Verilog data from /prj/ci/workarea/aluno16/projetos/cordic_param/backend/synthesis/deliverables/cordic_param_WIDTH32_ITERATIONS20_PIPELINE1.test_netlist.v
+
+Verilog Parser complete - 2 modules, 3 gates, 0 user defined primitives.
+
+
+Reading Verilog data from /pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v
+
+Verilog Parser complete - 489 modules, 1844 gates, 14 user defined primitives.
+
+
+
+INFO (TEI-196): Build Model - Hierarchical Model Build starting: [end TEI_196] 
+
+WARNING (TEI-239): [Severe] An optimistic logic description is built for Verilog UDP 'altos_dff_sr_1'. Determine if pessimistic simulation of this UDP should be used instead. If so, specify '-latchsimulation pessimistic' when generating ATPG patterns. Cell contents file: '/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v'. [end TEI_239] 
+WARNING (TEI-110): Pin 'P01DATA' of 'cell LATCH_udp_2' has no external net connection for any usage in the design. Cell contents file: '/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v'.  [end TEI_110] 
+WARNING (TEI-110): Pin 'v' of 'cell altos_dff_r' has no external net connection for any usage in the design. Cell contents file: '/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v'.  [end TEI_110] 
+WARNING (TEI-110): Pin 'v' of 'cell altos_dff_sr_1' has no external net connection for any usage in the design. Cell contents file: '/pdk/gpdk045/gsclib045_all_v4.7/gsclib045/verilog/slow_vdd1v0_basicCells.v'.  [end TEI_110] 
+
+
+Number of blocks in the hierarchical model is: 99,409.
+
+Number of technology library cell instances in the hierarchical model is: 16,828.
+
+
+INFO (TEI-197): Build Model - Hierarchical Model Build completed. [end TEI_197] 
+
+
+
+INFO (TEI-198): Build Model - Flat Model Build starting: [end TEI_198] 
+
+ defaultTIE = X
+ defaultDFN = T
+
+
+INFO (TLM-055): Design Summary
+                --------------
+
+Hierarchical Model:                  Flattened Model:
+         99,409  Blocks                      66,860  Blocks
+        285,727  Pins                        66,860  Nodes
+        172,607  Nets
+
+Primary Inputs:                      Primary Outputs:
+        102  Input Only                        98  Output Only
+          0  Input/Output                       0  Input/Output
+        102  Total Inputs                      98  Total Outputs
+
+Tied Nets:                           Dotted Nets:
+      1,959  Tied to 0                          0  Two-State
+          6  Tied to 1                          0  Three-State
+          0  Tied to X                          0  Total Dotted Nets
+      1,965  Total Tied Nets
+
+Selected Primitive Functions:
+          0  Clock Chopper (CHOP) primitives 
+          0  RAMs
+          0  ROMs
+          0  TSDs
+          0  Resistors
+          0  Transistors
+          0  Latches
+
+
+      1,956  Rising  Edge Flop w/Reset Port
+          3  Rising  Edge Flop w/Set-Dominant and Reset Port
+      1,959  Total Flops
+
+     16,828  Technology Library Cell Instances
+
+[end TLM_055] 
+Optimization removed logic for 7 of 150 cells in this design.
+
+Optimization removed a total of 0 tied Latch Ports.
+Optimization removed a total of 0 non-controlling inputs.
+Optimization removed a total of 15,675 dangling logic nodes.
+
+
+
+INFO (TEI-199): Build Model - Flat Model Build completed.  [end TEI_199] 
+
+
+INFO (TDA-001): Maximum Memory used during the run and Cumulative Time in hours:minutes:seconds:
+
+                  Total Memory =          123,437,024  bytes
+
+                      CPU Time =    0:00:00.95
+                  Elapsed Time =    0:00:01.60                    [end TDA_001]
+
+
+
+INFO (TEI-200): Build Model - Controller completed. [end TEI_200] 
+
+
